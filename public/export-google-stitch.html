@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="fr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PROJECT ACHIEVEMENT CONSULTING ACADEMY — Formation SaaS &amp; IA</title>
+    <meta
+      name="description"
+      content="Apprends à transformer une idée en un véritable SaaS fonctionnel, à le mettre en ligne et à le commercialiser grâce à l'intelligence artificielle, même depuis ton téléphone Android et sans savoir programmer."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: { 950: '#071433', 900: '#0B1F4B', 800: '#132C66' },
+              gold: { 600: '#A8863D', 500: '#C6A45C', 400: '#D8BA78', 50: '#FBF8F1' },
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .tabular-figures { font-variant-numeric: tabular-nums; }
+      .hero-grid {
+        background-image:
+          linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      details > summary { list-style: none; }
+      details > summary::-webkit-details-marker { display: none; }
+      details[open] .faq-arrow { transform: rotate(180deg); }
+    </style>
+  </head>
+  <body class="bg-white font-sans text-[#0F1B33] antialiased">
+    <!--
+      ================================================================
+      EXPORT HTML/TAILWIND AUTONOME — GOOGLE STITCH
+      PROJECT ACHIEVEMENT CONSULTING ACADEMY
+      Remplace les liens suivants si tu héberges ce fichier seul :
+      - LOGO_URL : /assets/aistudio/FB_IMG_1798729571036_9593ba87.jpg
+      - HERO_IMAGE_URL : /assets/aistudio/e5e3e0a14abafb31ec9bb8201c170e73_3a894c81.jpg
+      - POINTING_IMAGE_URL : /assets/aistudio/60cbcdf7e011523226c4788c622207c6_ca6bc3d6.jpg
+      - GROUPE WHATSAPP : à renseigner (distinct du contact +237 686 939 143)
+      - LIENS CHARIOW : Formule 1, 2, 3, 4 et Pack SaaS + Android
+      ================================================================
+    -->
+
+    <!-- En-tête -->
+    <header class="sticky top-0 z-40 border-b border-[#DFE4EC] bg-white/95 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        <a href="#accueil" class="flex shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-base font-bold text-navy-900 sm:text-lg">
+          <img
+            src="/assets/aistudio/FB_IMG_1798729571036_9593ba87.jpg"
+            alt="PROJECT ACHIEVEMENT CONSULTING ACADEMY"
+            class="h-9 w-9 rounded-full object-cover ring-1 ring-[#0B1F4B]/20"
+          />
+          <span>PAC Academy</span>
+        </a>
+
+        <nav aria-label="Navigation principale" class="hidden items-center gap-7 text-sm font-medium text-[#3B4760] lg:flex">
+          <a href="#programme" class="whitespace-nowrap hover:text-navy-900">Programme</a>
+          <a href="#outils" class="whitespace-nowrap hover:text-navy-900">Outils</a>
+          <a href="#tarifs" class="whitespace-nowrap hover:text-navy-900">Tarifs</a>
+          <a href="#inscription" class="whitespace-nowrap hover:text-navy-900">Inscription</a>
+          <a href="#faq" class="whitespace-nowrap hover:text-navy-900">FAQ</a>
+        </nav>
+
+        <a
+          href="https://wa.me/237686939143"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800"
+        >
+          Rejoindre WhatsApp
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- A. Accueil / Bannière principale -->
+      <section id="accueil" class="relative overflow-hidden bg-navy-900 text-white">
+        <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="relative mx-auto max-w-7xl px-4 pb-12 pt-14 sm:px-6 lg:px-8 lg:pb-16 lg:pt-20">
+          <div class="grid items-center gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <div class="mb-6 flex items-center gap-4">
+                <img
+                  src="/assets/aistudio/FB_IMG_1798729571036_9593ba87.jpg"
+                  alt="Logo PAC"
+                  class="h-16 w-16 rounded-full object-cover ring-1 ring-gold-500/60"
+                />
+                <div>
+                  <p class="font-display text-sm font-bold tracking-[0.06em] text-gold-500 sm:text-base">
+                    PROJECT ACHIEVEMENT CONSULTING ACADEMY
+                  </p>
+                  <p class="mt-1 text-sm italic text-white/75">
+                    An initiative of Project Achievement Consulting.
+                  </p>
+                </div>
+              </div>
+
+              <h1 class="max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[2.85rem]">
+                Et si tu pouvais créer ton propre SaaS, simplement avec ton téléphone Android, grâce à l'intelligence artificielle, même sans savoir programmer et sans payer d'abonnements coûteux ?
+              </h1>
+
+              <p class="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+                Apprends à transformer une idée en un véritable SaaS fonctionnel, à le mettre en ligne et à le commercialiser, même si tu n'as aucune expérience en programmation.
+              </p>
+
+              <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
+                <a
+                  href="https://wa.me/237686939143"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[54px] items-center justify-center rounded-xl bg-gold-500 px-6 py-3 text-sm font-bold text-navy-900 hover:bg-gold-400"
+                >
+                  JE REJOINS LE GROUPE WHATSAPP
+                </a>
+                <a
+                  href="#pourquoi"
+                  class="inline-flex min-h-[54px] items-center justify-center rounded-xl border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
+                >
+                  DÉCOUVRIR LA FORMATION
+                </a>
+              </div>
+            </div>
+
+            <div class="flex justify-center lg:col-span-5 lg:justify-end">
+              <figure class="w-full max-w-[390px] overflow-hidden rounded-[1.75rem] border border-gold-500/40 bg-[#081739] p-2 shadow-2xl">
+                <img
+                  src="/assets/aistudio/e5e3e0a14abafb31ec9bb8201c170e73_3a894c81.jpg"
+                  alt="Smartphone 3D illustrant la création d'un SaaS"
+                  class="aspect-[3/4] w-full rounded-[1.35rem] object-cover"
+                />
+              </figure>
+            </div>
+          </div>
+
+          <div class="mt-14 grid gap-6 border-t border-white/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div><p class="font-display text-lg font-bold text-gold-500">10 modules</p><p class="text-sm text-white/80">De l'idée jusqu'à la commercialisation</p></div>
+            <div><p class="font-display text-lg font-bold text-gold-500">100 % pratique</p><p class="text-sm text-white/80">Tu travailles sur ton propre SaaS</p></div>
+            <div><p class="font-display text-lg font-bold text-gold-500">Android suffisant</p><p class="text-sm text-white/80">Ordinateur facultatif au départ</p></div>
+            <div><p class="font-display text-lg font-bold text-gold-500">Sans prérequis</p><p class="text-sm text-white/80">Aucune base en code nécessaire</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Pourquoi cette formation ? -->
+      <section id="pourquoi" class="bg-white py-20">
+        <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div class="lg:col-span-4">
+            <p class="font-display text-xs font-semibold tracking-[0.06em] text-gold-600">Une nouvelle façon de créer</p>
+            <h2 class="mt-3 font-display text-3xl font-bold text-navy-900">Pourquoi cette formation ?</h2>
+          </div>
+          <div class="space-y-5 text-base leading-relaxed text-[#3B4760] sm:text-lg lg:col-span-8">
+            <p>Aujourd'hui, plus besoin de contacter un développeur ou un professionnel pour pouvoir développer sa propre application web.</p>
+            <p>Eh oui ! Grâce à l'intelligence artificielle, tu peux désormais créer ta propre application, même si tu ne sais pas programmer.</p>
+            <p>Que tu aies une idée de logiciel de gestion, une plateforme, une application pour ton entreprise ou même un projet de SaaS, tu peux apprendre à le concrétiser toi-même.</p>
+            <p class="font-medium text-navy-900">Et c'est justement ce qu'on va découvrir ensemble dans cette formation : comment passer d'une simple idée à une véritable application web fonctionnelle, prête à être mise en ligne et commercialisée.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. Ce que nous allons apprendre -->
+      <section id="apprentissage" class="border-t border-[#DFE4EC] bg-[#F5F7FA] py-20">
+        <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div class="space-y-4 text-base leading-relaxed text-[#3B4760] lg:col-span-7">
+            <p class="font-display text-xs font-semibold tracking-[0.06em] text-gold-600">Méthode concrète</p>
+            <h2 class="font-display text-3xl font-bold text-navy-900">Ce que nous allons apprendre</h2>
+            <p class="font-medium text-navy-900">Alors, concrètement, comment ça va se passer ?</p>
+            <p>On va apprendre à créer notre propre SaaS, de la première idée jusqu'à sa mise en ligne.</p>
+            <p>On va commencer par trouver une idée de SaaS qui répond à un véritable problème. Ensuite, on va utiliser l'intelligence artificielle pour préparer notre projet, concevoir son interface, développer ses fonctionnalités, créer sa base de données et connecter tous les éléments pour obtenir un SaaS fonctionnel.</p>
+            <p class="font-medium text-navy-900">Mais ce n'est pas tout !</p>
+            <p>On va également apprendre à déployer notre SaaS sur Internet, à mettre en place un système de paiement, à définir nos offres et nos abonnements, puis à trouver nos premiers clients.</p>
+            <p>Et rassure-toi, tu n'as pas besoin d'être développeur ni de maîtriser un langage de programmation pour commencer.</p>
+            <p class="font-medium text-navy-900">L'objectif, c'est qu'à la fin de cette formation, tu sois capable de créer ton propre SaaS, de le mettre en ligne et de commencer à le commercialiser.</p>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-[#DFE4EC] bg-white p-7">
+              <h3 class="font-display text-base font-bold text-navy-900">Du point de départ à la mise en ligne</h3>
+              <ol class="mt-6 divide-y divide-[#EDF0F5] text-sm">
+                <li class="py-4"><strong class="text-navy-900">01. Structurer</strong> — Problème réel, idée validée et cahier des charges préparé avec l’IA.</li>
+                <li class="py-4"><strong class="text-navy-900">02. Concevoir et développer</strong> — Interface claire, fonctionnalités utiles et base de données connectée.</li>
+                <li class="py-4"><strong class="text-navy-900">03. Mettre en ligne</strong> — Tests sur mobile et ordinateur, déploiement web et domaine.</li>
+                <li class="py-4"><strong class="text-navy-900">04. Commercialiser</strong> — Offres, abonnements, paiements et premiers clients.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Programme complet — 10 modules -->
+      <section id="programme" class="border-t border-[#DFE4EC] bg-white py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p class="font-display text-xs font-semibold tracking-[0.06em] text-gold-600">Programme complet</p>
+          <h2 class="mt-3 font-display text-3xl font-bold text-navy-900">10 modules pratiques pour passer de l’idée au SaaS en ligne</h2>
+
+          <div class="mt-10 grid gap-5 md:grid-cols-2">
+            <article class="rounded-xl border border-[#DFE4EC] bg-[#F5F7FA]/60 p-6">
+              <p class="font-display text-sm font-bold text-gold-600">Module 1</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-navy-900">Trouver et valider une idée de SaaS</h3>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>Comprendre le fonctionnement d’un SaaS.</li>
+                <li>Identifier des problèmes réels et des besoins.</li>
+                <li>Trouver des idées de logiciels utiles.</li>
+                <li>Identifier les utilisateurs potentiels et évaluer le potentiel commercial.</li>
+              </ul>
+            </article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-[#F5F7FA]/60 p-6">
+              <p class="font-display text-sm font-bold text-gold-600">Module 2</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-navy-900">Préparer son projet avec l’IA</h3>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>Structurer l’idée et définir les objectifs.</li>
+                <li>Identifier les utilisateurs, leurs besoins et les fonctionnalités.</li>
+                <li>Préparer le cahier des charges avec l’IA.</li>
+                <li>Organiser les étapes de développement.</li>
+              </ul>
+            </article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-[#F5F7FA]/60 p-6">
+              <p class="font-display text-sm font-bold text-gold-600">Module 3</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-navy-900">Concevoir et designer son application avec l’IA</h3>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>Définir l’identité visuelle.</li>
+                <li>Concevoir les interfaces, pages et espaces utilisateurs.</li>
+                <li>Organiser l’expérience utilisateur.</li>
+                <li>Utiliser ChatGPT, Claude AI ou d’autres outils.</li>
+              </ul>
+              <p class="mt-4 border-t border-[#DFE4EC] pt-3 text-xs text-[#5C6880]">Google Stitch est facultatif, pas indispensable.</p>
+            </article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-[#F5F7FA]/60 p-6">
+              <p class="font-display text-sm font-bold text-gold-600">Module 4</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-navy-900">Développer son SaaS avec l’IA</h3>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>Utiliser l’IA pour générer et comprendre le code.</li>
+                <li>Développer les pages et fonctionnalités.</li>
+                <li>Corriger les erreurs avec l’IA.</li>
+                <li>Faire évoluer le projet.</li>
+              </ul>
+              <p class="mt-4 border-t border-[#DFE4EC] pt-3 text-xs text-[#5C6880]">Google AI Studio pourra servir d’environnement de développement assisté.</p>
+            </article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-[#F5F7FA]/60 p-6">
+              <p class="font-display text-sm font-bold text-gold-600">Module 5</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-navy-900">Créer et connecter la base de données</h3>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>Comprendre le rôle d’une base de données.</li>
+                <li>Créer et organiser les tables.</li>
+                <li>Connecter l’application à la base.</li>
+                <li>Enregistrer, consulter, modifier et supprimer les données.</li>
+                <li>Mettre en place l’authentification, les utilisateurs, les accès et les bases de la sécurité.</li>
+              </ul>
+              <p class="mt-4 border-t border-[#DFE4EC] pt-3 text-xs text-[#5C6880]">Supabase est la solution de référence pratique. Firebase peut être évoqué comme alternative, mais n’est pas obligatoire.</p>
+            </article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-[#F5F7FA]/60 p-6">
+              <p class="font-display text-sm font-bold text-gold-600">Module 6</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-navy-900">Ajouter les fonctionnalités et tester</h3>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>Comptes utilisateurs, rôles et permissions.</li>
+                <li>Connecter les composants.</li>
+                <li>Tester les fonctionnalités et corriger les erreurs.</li>
+                <li>Améliorer l’expérience utilisateur.</li>
+                <li>Vérifier le fonctionnement sur téléphone et ordinateur et les aspects de sécurité.</li>
+              </ul>
+            </article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-[#F5F7FA]/60 p-6">
+              <p class="font-display text-sm font-bold text-gold-600">Module 7</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-navy-900">Déployer son application web sur Internet</h3>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>Préparer la production et choisir l’hébergement.</li>
+                <li>Déployer l’application.</li>
+                <li>Configurer les variables d’environnement et un nom de domaine.</li>
+                <li>Tester après mise en ligne.</li>
+              </ul>
+              <p class="mt-4 border-t border-[#DFE4EC] pt-3 text-xs text-[#5C6880]">Outils possibles : Vercel, Netlify, GitHub Pages ou autres solutions adaptées.</p>
+            </article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-[#F5F7FA]/60 p-6">
+              <p class="font-display text-sm font-bold text-gold-600">Module 8</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-navy-900">Transformer son SaaS en activité commerciale</h3>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>Identifier les clients et définir le modèle économique.</li>
+                <li>Créer des offres gratuites ou payantes.</li>
+                <li>Définir les abonnements et gérer les accès selon les formules.</li>
+                <li>Mettre en place les paiements.</li>
+                <li>Comprendre les coûts et la rentabilité.</li>
+              </ul>
+              <p class="mt-4 border-t border-[#DFE4EC] pt-3 text-xs text-[#5C6880]">Solutions possibles : Chariow, Fapshi, Stripe selon l’éligibilité et les possibilités du projet.</p>
+            </article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-[#F5F7FA]/60 p-6">
+              <p class="font-display text-sm font-bold text-gold-600">Module 9</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-navy-900">Commercialiser son SaaS et trouver ses premiers clients</h3>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>Définir sa cible et son argumentaire.</li>
+                <li>Présenter les avantages du SaaS.</li>
+                <li>Créer une page de vente.</li>
+                <li>Utiliser les réseaux sociaux et le contenu marketing assisté par IA.</li>
+                <li>Attirer des prospects, convertir et fidéliser.</li>
+              </ul>
+            </article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-[#F5F7FA]/60 p-6">
+              <p class="font-display text-sm font-bold text-gold-600">Module 10</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-navy-900">Améliorer, maintenir et faire évoluer son SaaS</h3>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>Recueillir les avis et corriger les bugs.</li>
+                <li>Ajouter des fonctionnalités et mettre à jour sans perdre les données.</li>
+                <li>Améliorer performances et expérience utilisateur.</li>
+                <li>Contrôler les coûts, renforcer la sécurité et préparer la croissance.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="mt-10 rounded-2xl bg-navy-900 p-7 text-white">
+            <h3 class="font-display text-xl font-bold">Projet pratique final</h3>
+            <p class="mt-2 text-white/85">Chaque participant travaille sur son propre SaaS, de l’idée à la mise en ligne, avec les bases nécessaires pour commencer sa commercialisation.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- E. Outils utilisés -->
+      <section id="outils" class="border-t border-[#DFE4EC] bg-[#F5F7FA] py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 class="font-display text-3xl font-bold text-navy-900">Les outils utilisés</h2>
+          <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <article class="rounded-xl border border-[#DFE4EC] bg-white p-6"><h3 class="font-display font-bold text-navy-900">ChatGPT et Claude AI</h3><p class="mt-2 text-sm text-[#3B4760]">Structurer l’idée, préparer le projet, générer du code et accompagner les différentes étapes.</p></article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-white p-6"><h3 class="font-display font-bold text-navy-900">Google AI Studio</h3><p class="mt-2 text-sm text-[#3B4760]">Développer avec l’IA, générer du code, ajouter des fonctionnalités et corriger les erreurs.</p></article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-white p-6"><h3 class="font-display font-bold text-navy-900">Supabase</h3><p class="mt-2 text-sm text-[#3B4760]">Base de données, comptes utilisateurs, authentification et gestion des accès.</p></article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-white p-6"><h3 class="font-display font-bold text-navy-900">GitHub</h3><p class="mt-2 text-sm text-[#3B4760]">Sauvegarder le code, suivre les modifications et gérer les versions.</p></article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-white p-6"><h3 class="font-display font-bold text-navy-900">Google Stitch <span class="text-xs font-medium text-gold-600">· Facultatif</span></h3><p class="mt-2 text-sm text-[#3B4760]">Interfaces et maquettes assistées par IA.</p></article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-white p-6"><h3 class="font-display font-bold text-navy-900">Vercel, Netlify et autres plateformes</h3><p class="mt-2 text-sm text-[#3B4760]">Hébergement et déploiement web.</p></article>
+            <article class="rounded-xl border border-[#DFE4EC] bg-white p-6 sm:col-span-2 lg:col-span-3"><h3 class="font-display font-bold text-navy-900">Capacitor et Android Studio <span class="text-xs font-medium text-gold-600">· Bonus avec accompagnement</span></h3><p class="mt-2 text-sm text-[#3B4760]">Découvrir la transformation du SaaS en application Android native.</p></article>
+          </div>
+          <p class="mt-6 text-sm text-[#3B4760]">Nous pourrons également découvrir d'autres outils selon les besoins de nos projets. L'idée, c'est de savoir utiliser les bons outils ensemble pour passer d'une simple idée à un SaaS fonctionnel et commercialisable.</p>
+        </div>
+      </section>
+
+      <!-- F. Android -->
+      <section id="android" class="border-t border-[#DFE4EC] bg-white py-20">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <h2 class="font-display text-3xl font-bold text-navy-900">Ton téléphone Android peut devenir ton atelier de création !</h2>
+          <div class="mt-6 space-y-4 text-base leading-relaxed text-[#3B4760]">
+            <p>Alors, ici, pas question de passer des heures à écouter uniquement de la théorie !</p>
+            <p>La formation sera essentiellement pratique. Nous allons avancer étape par étape, en travaillant sur un projet concret.</p>
+            <p class="font-medium text-navy-900">Et voici une information très importante : tu n'as même pas besoin d'un ordinateur pour participer à cette formation !</p>
+            <p>Tout le travail de création et de développement de ton SaaS pourra se faire directement depuis ton téléphone Android. Tu utiliseras ton propre téléphone comme matériel de travail.</p>
+            <p>L'ordinateur reste donc facultatif pour toute la formation principale.</p>
+            <p>Il sera notamment nécessaire pour la partie bonus, lorsque nous passerons à la transformation de notre SaaS en une véritable application native Android avec les outils de développement adaptés.</p>
+            <p>Tu vas donc apprendre en faisant : trouver ton idée, concevoir ton SaaS, le développer avec l'IA, connecter ta base de données, le tester et le mettre en ligne.</p>
+            <p class="font-medium text-navy-900">Le but, ce n'est pas simplement de te montrer comment créer un SaaS, mais de t'apprendre à créer le tien, même avec ton simple téléphone Android !</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- G. Formules, Promo et Options -->
+      <section id="tarifs" class="border-t border-[#DFE4EC] bg-[#F5F7FA] py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 class="font-display text-3xl font-bold text-navy-900">Formules et tarifs</h2>
+          <div class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            <article class="flex flex-col rounded-2xl border border-[#DFE4EC] bg-white p-6">
+              <p class="text-xs font-bold text-gold-600">Formule 1</p>
+              <h3 class="mt-1 font-display text-lg font-bold text-navy-900">Visioconférence collective</h3>
+              <p class="mt-3 font-display text-2xl font-bold text-navy-900 tabular-figures">35 000 FCFA</p>
+              <p class="text-xs text-gold-600 tabular-figures">Promo 10 premiers : 25 000 FCFA</p>
+              <ul class="mt-4 flex-1 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>3 jours de formation collective en visioconférence.</li>
+                <li>Parcours pratique sur les dix modules.</li>
+                <li>Accès à la communauté PROJECT ACHIEVEMENT CONSULTING ACADEMY.</li>
+                <li>Suivi collectif pendant 2 semaines.</li>
+                <li>Possibilité de partager questions et difficultés.</li>
+              </ul>
+            </article>
+            <article class="flex flex-col rounded-2xl border border-gold-500 bg-gold-50 p-6">
+              <p class="text-xs font-bold text-gold-600">Formule 2</p>
+              <h3 class="mt-1 font-display text-lg font-bold text-navy-900">Visioconférence collective + accompagnement renforcé</h3>
+              <p class="mt-3 font-display text-2xl font-bold text-navy-900 tabular-figures">65 000 FCFA</p>
+              <p class="text-xs text-gold-600 tabular-figures">Promo 10 premiers : 50 000 FCFA</p>
+              <ul class="mt-4 flex-1 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>Tout le contenu de la formule 1.</li>
+                <li>2 semaines supplémentaires d’accompagnement.</li>
+                <li>Assistance sur le SaaS personnel.</li>
+                <li>Aide technique et conseils sur l’amélioration, le déploiement et la commercialisation.</li>
+              </ul>
+            </article>
+            <article class="flex flex-col rounded-2xl border border-[#DFE4EC] bg-white p-6">
+              <p class="text-xs font-bold text-gold-600">Formule 3</p>
+              <h3 class="mt-1 font-display text-lg font-bold text-navy-900">Présentiel collectif</h3>
+              <p class="mt-3 font-display text-2xl font-bold text-navy-900 tabular-figures">75 000 FCFA</p>
+              <p class="text-xs text-gold-600 tabular-figures">Promo 10 premiers : 60 000 FCFA</p>
+              <ul class="mt-4 flex-1 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>3 jours de formation en présentiel.</li>
+                <li>Formation pratique sur son propre projet SaaS.</li>
+                <li>Accès à la communauté.</li>
+                <li>Suivi collectif pendant 2 semaines.</li>
+                <li>Places limitées, selon les disponibilités.</li>
+              </ul>
+            </article>
+            <article class="flex flex-col rounded-2xl border border-[#DFE4EC] bg-white p-6">
+              <p class="text-xs font-bold text-gold-600">Formule 4</p>
+              <h3 class="mt-1 font-display text-lg font-bold text-navy-900">Présentiel individuel Premium</h3>
+              <p class="mt-3 font-display text-2xl font-bold text-navy-900 tabular-figures">150 000 FCFA</p>
+              <p class="text-xs text-gold-600 tabular-figures">Promo 10 premiers : 120 000 FCFA</p>
+              <ul class="mt-4 flex-1 list-disc space-y-1.5 pl-5 text-sm text-[#3B4760]">
+                <li>Formation individuelle personnalisée.</li>
+                <li>2 à 3 jours selon le projet et le rythme.</li>
+                <li>Travail approfondi sur son propre SaaS.</li>
+                <li>Accompagnement adapté au projet.</li>
+                <li>Accès à la communauté.</li>
+                <li>Suivi collectif pendant 2 semaines.</li>
+                <li>Accompagnement individuel supplémentaire en option payante.</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Promotion des 10 premiers inscrits -->
+          <div class="mt-12 rounded-2xl bg-navy-900 p-6 text-white sm:p-8">
+            <h3 class="font-display text-xl font-bold sm:text-2xl">
+              OFFRE SPÉCIALE : LES 10 PREMIERS INSCRITS BÉNÉFICIENT DE TARIFS EXCEPTIONNELS !
+            </h3>
+            <div class="mt-6 overflow-x-auto rounded-xl border border-white/15">
+              <table class="w-full min-w-[520px] text-left text-sm">
+                <thead class="bg-white/5 text-xs text-white/80">
+                  <tr>
+                    <th class="px-5 py-3">Offre</th>
+                    <th class="px-5 py-3 text-right">Tarif normal</th>
+                    <th class="px-5 py-3 text-right">Prix promo</th>
+                    <th class="px-5 py-3 text-right">Réduction</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/10 tabular-figures">
+                  <tr><td class="px-5 py-3.5">Visioconférence collective</td><td class="px-5 py-3.5 text-right line-through text-white/65">35 000 FCFA</td><td class="px-5 py-3.5 text-right font-bold text-gold-500">25 000 FCFA</td><td class="px-5 py-3.5 text-right">29 %</td></tr>
+                  <tr><td class="px-5 py-3.5">Visioconférence + accompagnement</td><td class="px-5 py-3.5 text-right line-through text-white/65">65 000 FCFA</td><td class="px-5 py-3.5 text-right font-bold text-gold-500">50 000 FCFA</td><td class="px-5 py-3.5 text-right">23 %</td></tr>
+                  <tr><td class="px-5 py-3.5">Présentiel collectif</td><td class="px-5 py-3.5 text-right line-through text-white/65">75 000 FCFA</td><td class="px-5 py-3.5 text-right font-bold text-gold-500">60 000 FCFA</td><td class="px-5 py-3.5 text-right">20 %</td></tr>
+                  <tr><td class="px-5 py-3.5">Présentiel individuel Premium</td><td class="px-5 py-3.5 text-right line-through text-white/65">150 000 FCFA</td><td class="px-5 py-3.5 text-right font-bold text-gold-500">120 000 FCFA</td><td class="px-5 py-3.5 text-right">20 %</td></tr>
+                  <tr><td class="px-5 py-3.5">Pack SaaS + Android</td><td class="px-5 py-3.5 text-right line-through text-white/65">110 000 FCFA</td><td class="px-5 py-3.5 text-right font-bold text-gold-500">85 000 FCFA</td><td class="px-5 py-3.5 text-right">23 %</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="mt-5 list-disc space-y-1 pl-5 text-sm text-white/80">
+              <li>Promotion réservée aux dix premiers inscrits ayant effectivement payé.</li>
+              <li>Une seule promotion par participant.</li>
+              <li>Après les dix premières inscriptions, les tarifs normaux s’appliquent.</li>
+              <li>Présentiel soumis aux disponibilités.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inscription -->
+      <section id="inscription" class="border-t border-[#DFE4EC] bg-white py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 class="font-display text-3xl font-bold text-navy-900">Comment s’inscrire ?</h2>
+          <ol class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+            <li class="rounded-xl border border-[#DFE4EC] p-5"><strong class="text-navy-900">1. Rejoins notre communauté WhatsApp</strong><p class="mt-2 text-sm text-[#3B4760]">Clique sur le bouton d'inscription pour rejoindre notre groupe WhatsApp et recevoir toutes les informations.</p></li>
+            <li class="rounded-xl border border-[#DFE4EC] p-5"><strong class="text-navy-900">2. Découvre les modalités</strong><p class="mt-2 text-sm text-[#3B4760]">Dates, horaires, déroulement et différentes formules disponibles.</p></li>
+            <li class="rounded-xl border border-[#DFE4EC] p-5"><strong class="text-navy-900">3. Choisis ta formule</strong><p class="mt-2 text-sm text-[#3B4760]">Sélectionne la formule qui correspond à tes besoins et à ton budget.</p></li>
+            <li class="rounded-xl border border-[#DFE4EC] p-5"><strong class="text-navy-900">4. Effectue ton paiement</strong><p class="mt-2 text-sm text-[#3B4760]">Procède au règlement depuis notre page ou via Chariow.</p></li>
+            <li class="rounded-xl border border-[#DFE4EC] p-5"><strong class="text-navy-900">5. Confirme ta participation</strong><p class="mt-2 text-sm text-[#3B4760]">Transmets ta preuve de paiement pour recevoir les informations de participation.</p></li>
+          </ol>
+
+          <div class="mt-10 grid items-center gap-6 overflow-hidden rounded-2xl border border-[#DFE4EC] bg-white lg:grid-cols-12">
+            <div class="p-8 lg:col-span-8">
+              <h3 class="font-display text-2xl font-bold text-navy-900">Prêt à recevoir les dates et modalités ?</h3>
+              <p class="mt-2 text-sm text-[#3B4760]">Contact direct WhatsApp : <a href="https://wa.me/237686939143" class="font-semibold text-navy-900 underline decoration-gold-500">+237 686 939 143</a></p>
+              <a href="https://wa.me/237686939143" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex min-h-[52px] items-center justify-center rounded-xl bg-gold-500 px-7 py-3 text-sm font-bold text-navy-900 hover:bg-gold-400">
+                REJOINDRE LE GROUPE WHATSAPP
+              </a>
+            </div>
+            <div class="flex justify-center lg:col-span-4 lg:justify-end">
+              <img src="/assets/aistudio/60cbcdf7e011523226c4788c622207c6_ca6bc3d6.jpg" alt="Guide pointant vers l'inscription" class="h-60 w-auto object-contain object-bottom" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="border-t border-[#DFE4EC] bg-[#F5F7FA] py-20">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <h2 class="text-center font-display text-3xl font-bold text-navy-900">Questions fréquentes</h2>
+          <div class="mt-10 divide-y divide-[#DFE4EC] rounded-2xl border border-[#DFE4EC] bg-white">
+            <details open class="p-5"><summary class="flex cursor-pointer items-center justify-between font-display font-semibold text-navy-900"><span>1. Faut-il savoir programmer pour suivre cette formation ?</span><span class="faq-arrow transition-transform">⌄</span></summary><p class="mt-3 text-sm text-[#3B4760]">Non. Aucun prérequis en programmation n’est nécessaire. La formation est conçue pour les personnes qui souhaitent apprendre à créer leur propre SaaS avec l’aide de l’intelligence artificielle, même sans savoir coder.</p></details>
+            <details class="p-5"><summary class="flex cursor-pointer items-center justify-between font-display font-semibold text-navy-900"><span>2. Faut-il obligatoirement avoir un ordinateur ?</span><span class="faq-arrow transition-transform">⌄</span></summary><p class="mt-3 text-sm text-[#3B4760]">Non. Tu peux suivre toute la formation principale avec ton téléphone Android. Un ordinateur sera toutefois nécessaire pour le bonus consacré à la transformation de ton SaaS en application native Android.</p></details>
+            <details class="p-5"><summary class="flex cursor-pointer items-center justify-between font-display font-semibold text-navy-900"><span>3. Faut-il payer des abonnements pour utiliser les outils ?</span><span class="faq-arrow transition-transform">⌄</span></summary><p class="mt-3 text-sm text-[#3B4760]">Nous privilégierons les outils gratuits et leurs versions gratuites lorsque cela est possible. Toutefois, certains outils peuvent avoir des limites d’utilisation ou proposer des fonctionnalités payantes. Nous verrons comment travailler intelligemment avec les ressources disponibles.</p></details>
+            <details class="p-5"><summary class="flex cursor-pointer items-center justify-between font-display font-semibold text-navy-900"><span>4. Combien de temps dure la formation ?</span><span class="faq-arrow transition-transform">⌄</span></summary><p class="mt-3 text-sm text-[#3B4760]">Les formules collectives comprennent 3 jours de formation. Certaines formules incluent également un accompagnement supplémentaire de 2 semaines.</p></details>
+            <details class="p-5"><summary class="flex cursor-pointer items-center justify-between font-display font-semibold text-navy-900"><span>5. Est-ce que je vais créer mon propre SaaS ?</span><span class="faq-arrow transition-transform">⌄</span></summary><p class="mt-3 text-sm text-[#3B4760]">Oui. L'objectif est de travailler sur ton propre projet, depuis la recherche de l'idée jusqu'au développement et à la mise en ligne de ton SaaS.</p></details>
+            <details class="p-5"><summary class="flex cursor-pointer items-center justify-between font-display font-semibold text-navy-900"><span>6. Est-ce que je pourrai commercialiser mon SaaS après la formation ?</span><span class="faq-arrow transition-transform">⌄</span></summary><p class="mt-3 text-sm text-[#3B4760]">Oui. Nous aborderons notamment la définition des offres, les abonnements, les systèmes de paiement et les stratégies pour trouver tes premiers clients.</p></details>
+            <details class="p-5"><summary class="flex cursor-pointer items-center justify-between font-display font-semibold text-navy-900"><span>7. La formation se déroule-t-elle en ligne ou en présentiel ?</span><span class="faq-arrow transition-transform">⌄</span></summary><p class="mt-3 text-sm text-[#3B4760]">Les deux possibilités sont proposées. Tu peux choisir une formule en visioconférence ou une formule en présentiel selon tes besoins et les disponibilités.</p></details>
+            <details class="p-5"><summary class="flex cursor-pointer items-center justify-between font-display font-semibold text-navy-900"><span>8. Comment obtenir le bonus de création d'une application Android ?</span><span class="faq-arrow transition-transform">⌄</span></summary><p class="mt-3 text-sm text-[#3B4760]">Ce bonus est réservé à certaines formules ou peut être proposé en option. Il permet d'apprendre à transformer son SaaS web en application native Android. Un ordinateur est nécessaire pour cette partie.</p></details>
+            <details class="p-5"><summary class="flex cursor-pointer items-center justify-between font-display font-semibold text-navy-900"><span>9. Ai-je besoin de connaître l'intelligence artificielle ou d'avoir des bases en informatique ?</span><span class="faq-arrow transition-transform">⌄</span></summary><p class="mt-3 text-sm text-[#3B4760]">Non. Aucune connaissance préalable en intelligence artificielle, programmation ou informatique n'est nécessaire. Même si tu n'as jamais utilisé ChatGPT, nous commencerons depuis les bases.</p></details>
+            <details class="p-5"><summary class="flex cursor-pointer items-center justify-between font-display font-semibold text-navy-900"><span>10. Puis-je demander un remboursement après avoir payé la formation ?</span><span class="faq-arrow transition-transform">⌄</span></summary><p class="mt-3 text-sm text-[#3B4760]">Oui. Tu disposes d'un délai de 7 jours calendaires à compter de la date de paiement pour demander un remboursement en cas de désistement. Le remboursement sera effectué après déduction des éventuels frais de transfert. Passé ce délai de 7 jours, aucune demande de remboursement ne sera acceptée, quelle que soit la raison du désistement.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Appel à l'action final -->
+      <section class="bg-navy-900 py-20 text-center text-white">
+        <div class="mx-auto max-w-3xl px-4 sm:px-6">
+          <h2 class="font-display text-3xl font-bold sm:text-4xl">Ton idée mérite de devenir un véritable produit numérique !</h2>
+          <p class="mt-5 text-white/85">Tu n'as pas besoin d'être développeur, de maîtriser l'informatique ou de posséder un ordinateur pour commencer.</p>
+          <p class="mt-3 text-white/85">Avec l'intelligence artificielle et une bonne méthode, tu peux apprendre à créer ton propre SaaS, le mettre en ligne et le commercialiser.</p>
+          <p class="mt-3 font-medium text-gold-400">Ne laisse pas ton idée rester au stade de projet. Apprends à la concrétiser !</p>
+          <a href="https://wa.me/237686939143" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex min-h-[54px] items-center justify-center rounded-xl bg-gold-500 px-8 py-3 text-sm font-bold text-navy-900 hover:bg-gold-400">
+            JE REJOINS LE GROUPE WHATSAPP
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-navy-950 py-10 text-white/75">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 text-sm sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <div>
+          <p class="font-display font-bold text-white">PROJECT ACHIEVEMENT CONSULTING ACADEMY</p>
+          <p class="italic">An initiative of Project Achievement Consulting.</p>
+        </div>
+        <p>Contact WhatsApp : <a href="https://wa.me/237686939143" class="text-gold-400 underline">+237 686 939 143</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

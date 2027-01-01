@@ -1,0 +1,6 @@
+{
+  "name": "PROJECT ACHIEVEMENT CONSULTING ACADEMY — Formation SaaS & IA",
+  "description": "Formation pratique à la création et à la commercialisation de SaaS grâce à l'intelligence artificielle, même sans savoir programmer et directement depuis un téléphone Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

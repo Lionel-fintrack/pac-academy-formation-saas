@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #071433;
+  --color-navy-900: #0b1f4b;
+  --color-navy-800: #132c66;
+  --color-navy-700: #1e3b80;
+  --color-gold-600: #a8863d;
+  --color-gold-500: #c6a45c;
+  --color-gold-400: #d8ba78;
+  --color-gold-100: #f6efe0;
+  --color-gold-50: #fbf8f1;
+  --color-canvas-subtle: #f5f7fa;
+  --color-canvas-muted: #edf0f5;
+  --color-ink-primary: #0f1b33;
+  --color-ink-secondary: #3b4760;
+  --color-ink-muted: #5c6880;
+  --color-hairline: #dfe4ec;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background-color: #ffffff;
+    color: var(--color-ink-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    outline-color: var(--color-gold-500);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-figures {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.subtle-surface-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 31, 75, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 31, 75, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
