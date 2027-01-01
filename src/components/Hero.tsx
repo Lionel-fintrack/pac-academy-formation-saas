@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { heroContent } from '../data/content';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 import { BrandLogo } from './BrandLogo';
 import { Icon3D, type Icon3DName } from './Icon3D';
 
@@ -10,6 +11,8 @@ interface HeroProps {
 
 export function Hero({ onOpenRegistration }: HeroProps) {
   const highlightIcons: Icon3DName[] = ['layers', 'hammer', 'android', 'sparkle'];
+  const { promoActive, settings } = useSiteSettings();
+  const nextSessionDate = settings.nextSessionDate.trim();
 
   return (
     <section
@@ -61,17 +64,35 @@ export function Hero({ onOpenRegistration }: HeroProps) {
               {heroContent.subheadline}
             </p>
 
-            {/* Tarif de lancement sobre, lisible dès le premier écran */}
+            {/* Tarif affiché dynamiquement selon l'activation de la promotion */}
             <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-4 border-[#C6A45C] pl-4">
-              <span className="text-xs font-semibold uppercase tracking-[0.05em] text-[#5c6880]">
-                Tarif lancement (10 premiers) :
-              </span>
-              <span className="font-display text-xl font-extrabold text-[#0B1F4B] tabular-figures sm:text-2xl">
-                Dès 25 000 FCFA
-              </span>
-              <span className="text-sm text-[#8a94a8] line-through tabular-figures">
-                35 000 FCFA
-              </span>
+              {promoActive ? (
+                <>
+                  <span className="text-xs font-semibold uppercase tracking-[0.05em] text-[#5c6880]">
+                    Tarif lancement (10 premiers) :
+                  </span>
+                  <span className="font-display text-xl font-extrabold text-[#0B1F4B] tabular-figures sm:text-2xl">
+                    Dès 25 000 FCFA
+                  </span>
+                  <span className="text-sm text-[#8a94a8] line-through tabular-figures">
+                    35 000 FCFA
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="text-xs font-semibold uppercase tracking-[0.05em] text-[#5c6880]">
+                    Formules à partir de :
+                  </span>
+                  <span className="font-display text-xl font-extrabold text-[#0B1F4B] tabular-figures sm:text-2xl">
+                    Dès 35 000 FCFA
+                  </span>
+                </>
+              )}
+              {nextSessionDate && (
+                <span className="w-full text-xs font-semibold text-[#a8863d]">
+                  Prochaine session : {nextSessionDate}
+                </span>
+              )}
             </div>
 
             {/* Deux boutons clairs */}

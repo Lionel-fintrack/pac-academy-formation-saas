@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 import { Icon3D } from './Icon3D';
 
 interface MobileStickyBarProps {
@@ -10,15 +11,17 @@ interface MobileStickyBarProps {
  * pour faciliter la conversion depuis un téléphone Android.
  */
 export function MobileStickyBar({ onOpenRegistration }: MobileStickyBarProps) {
+  const { promoActive } = useSiteSettings();
+
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#C6A45C]/35 bg-[#0B1F4B]/95 px-4 py-2.5 backdrop-blur-md md:hidden">
       <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate font-display text-sm font-bold text-[#C6A45C] tabular-figures">
-            Dès 25 000 FCFA
+            {promoActive ? 'Dès 25 000 FCFA' : 'Dès 35 000 FCFA'}
           </p>
           <p className="truncate text-[11px] text-white/75">
-            Promo 10 premiers inscrits
+            {promoActive ? 'Promo 10 premiers inscrits' : 'Formation SaaS & IA'}
           </p>
         </div>
         <button

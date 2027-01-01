@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Check, Copy, X } from 'lucide-react';
 import { buildWhatsAppContactUrl, siteConfig } from '../config/siteConfig';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 import { Icon3D } from './Icon3D';
 
 export interface SelectedPaymentOffer {
@@ -21,6 +22,7 @@ export function PaymentReminderModal({
   onClose,
 }: PaymentReminderModalProps) {
   const [copiedAmount, setCopiedAmount] = useState(false);
+  const { promoActive, trackClick } = useSiteSettings();
 
   useEffect(() => {
     if (!offer) return;
@@ -98,16 +100,18 @@ export function PaymentReminderModal({
               <p className="text-xs font-semibold text-[#5c6880]">
                 {offer.showPromoFirst
                   ? 'Montant promo à saisir (10 premiers) :'
-                  : 'Montant normal à saisir :'}
+                  : 'Montant à saisir sur Chariow :'}
               </p>
               <p className="mt-0.5 font-display text-2xl font-extrabold text-[#0B1F4B] tabular-figures">
                 {activeAmount}
               </p>
-              <p className="mt-0.5 text-xs text-[#5c6880] tabular-figures">
-                {offer.showPromoFirst
-                  ? `Tarif normal : ${offer.normalPrice}`
-                  : `Tarif promo (10 premiers) : ${offer.promoPrice}`}
-              </p>
+              {promoActive && offer.promoPrice !== offer.normalPrice && (
+                <p className="mt-0.5 text-xs text-[#5c6880] tabular-figures">
+                  {offer.showPromoFirst
+                    ? `Tarif normal : ${offer.normalPrice}`
+                    : `Tarif promo (10 premiers) : ${offer.promoPrice}`}
+                </p>
+              )}
             </div>
             <button
               type="button"
@@ -164,6 +168,7 @@ export function PaymentReminderModal({
               href={offer.chariowUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackClick('click_chariow_checkout')}
               className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#C6A45C] px-6 py-3 text-sm font-extrabold text-[#0B1F4B] shadow-md shadow-[#C6A45C]/30 transition-colors hover:bg-[#d8ba78]"
             >
               <span>Continuer vers Chariow</span>
@@ -174,6 +179,7 @@ export function PaymentReminderModal({
               href={whatsappConfirmUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackClick('click_whatsapp_contact')}
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#0B1F4B]/20 bg-[#f8fafc] px-6 py-2.5 text-sm font-bold text-[#0B1F4B] transition-colors hover:border-[#0B1F4B] hover:bg-white"
             >
               <Icon3D name="whatsapp" size="xs" tone="light" />

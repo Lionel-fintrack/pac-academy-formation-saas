@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUp } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { finalCtaContent, navLinks } from '../data/content';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 import { BrandLogo } from './BrandLogo';
 import { Icon3D } from './Icon3D';
 import type { LegalDocType } from './LegalModal';
@@ -16,6 +17,7 @@ export function Footer({
   onOpenHtmlExport,
   onOpenRegistration,
 }: FooterProps) {
+  const { trackClick } = useSiteSettings();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -131,6 +133,7 @@ export function Footer({
                     href={siteConfig.whatsapp.contactUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackClick('click_whatsapp_contact')}
                     className="transition-colors hover:text-white"
                   >
                     Contact WhatsApp : {siteConfig.whatsapp.contactNumberDisplay}

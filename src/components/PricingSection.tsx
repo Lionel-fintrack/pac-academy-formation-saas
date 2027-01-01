@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { getFormulaAction, siteConfig } from '../config/siteConfig';
+import { useSiteSettings } from '../context/SiteSettingsContext';
+import type { ClickEventKey } from '../firebase/analyticsAndSettings';
 import { Icon3D } from './Icon3D';
 import {
   PaymentReminderModal,
@@ -22,25 +24,41 @@ const formulaSummaryBoxes: Record<string, string> = {
 };
 
 export function PricingSection() {
-  // Par défaut, affiche immédiatement le tarif de lancement (10 premiers inscrits)
-  // avec le tarif normal barré pour une lisibilité commerciale immédiate.
-  const [showPromoView, setShowPromoView] = useState(true);
+  const { promoActive, chariowUrl, trackClick } = useSiteSettings();
+  const [showPromoView, setShowPromoView] = useState(promoActive);
   const [selectedOffer, setSelectedOffer] =
     useState<SelectedPaymentOffer | null>(null);
+
+  useEffect(() => {
+    setShowPromoView(promoActive);
+  }, [promoActive]);
+
+  const effectivePromo = promoActive && showPromoView;
 
   const premiumAction = getFormulaAction(
     saasDeveloperPremium.id,
     `${saasDeveloperPremium.name} (${saasDeveloperPremium.promoPrice} promo / ${saasDeveloperPremium.normalPrice} normal)`
   );
+  const effectiveChariowUrl = premiumAction.isChariowConfigured
+    ? chariowUrl
+    : premiumAction.url;
 
   const openPremiumModal = (forcePromo?: boolean) => {
+    trackClick('click_saas_developer_premium');
     setSelectedOffer({
       label: saasDeveloperPremium.name,
       promoPrice: saasDeveloperPremium.promoPrice,
       normalPrice: saasDeveloperPremium.normalPrice,
-      chariowUrl: premiumAction.url,
-      showPromoFirst: forcePromo ?? showPromoView,
+      chariowUrl: effectiveChariowUrl,
+      showPromoFirst: promoActive ? (forcePromo ?? effectivePromo) : false,
     });
+  };
+
+  const formulaClickKeyMap: Record<string, ClickEventKey> = {
+    formule1: 'click_formule1',
+    formule2: 'click_formule2',
+    formule3: 'click_formule3',
+    formule4: 'click_formule4',
   };
 
   return (
@@ -59,40 +77,44 @@ export function PricingSection() {
               Choisis ta formule de formation
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#3b4760]">
-              Tous les prix sont exprimés en FCFA. Les 10 premiers inscrits ayant effectivement payé bénéficient immédiatement des tarifs promotionnels.
+              {promoActive
+                ? 'Tous les prix sont exprimés en FCFA. Les 10 premiers inscrits ayant effectivement payé bénéficient immédiatement des tarifs promotionnels.'
+                : 'Tous les prix sont exprimés en FCFA. Choisis la formule adaptée à ton rythme et à ton objectif.'}
             </p>
           </div>
 
-          <div
-            role="group"
-            aria-label="Affichage des tarifs"
-            className="inline-flex self-start rounded-xl border border-[#dfe4ec] bg-white p-1.5 shadow-sm lg:self-auto"
-          >
-            <button
-              type="button"
-              onClick={() => setShowPromoView(true)}
-              aria-pressed={showPromoView}
-              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-xs font-bold transition-colors duration-150 sm:text-sm ${
-                showPromoView
-                  ? 'bg-[#C6A45C] text-[#0B1F4B]'
-                  : 'text-[#3b4760] hover:text-[#0B1F4B]'
-              }`}
+          {promoActive && (
+            <div
+              role="group"
+              aria-label="Affichage des tarifs"
+              className="inline-flex self-start rounded-xl border border-[#dfe4ec] bg-white p-1.5 shadow-sm lg:self-auto"
             >
-              Promo 10 premiers
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowPromoView(false)}
-              aria-pressed={!showPromoView}
-              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-xs font-bold transition-colors duration-150 sm:text-sm ${
-                !showPromoView
-                  ? 'bg-[#0B1F4B] text-white'
-                  : 'text-[#3b4760] hover:text-[#0B1F4B]'
-              }`}
-            >
-              Tarifs normaux
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => setShowPromoView(true)}
+                aria-pressed={effectivePromo}
+                className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-xs font-bold transition-colors duration-150 sm:text-sm ${
+                  effectivePromo
+                    ? 'bg-[#C6A45C] text-[#0B1F4B]'
+                    : 'text-[#3b4760] hover:text-[#0B1F4B]'
+                }`}
+              >
+                Promo 10 premiers
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowPromoView(false)}
+                aria-pressed={!effectivePromo}
+                className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-xs font-bold transition-colors duration-150 sm:text-sm ${
+                  !effectivePromo
+                    ? 'bg-[#0B1F4B] text-white'
+                    : 'text-[#3b4760] hover:text-[#0B1F4B]'
+                }`}
+              >
+                Tarifs normaux
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Rappel important de paiement Chariow + confirmation WhatsApp */}
@@ -109,6 +131,7 @@ export function PricingSection() {
                 href={siteConfig.whatsapp.contactUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackClick('click_whatsapp_contact')}
                 className="whitespace-nowrap font-extrabold underline decoration-[#C6A45C] underline-offset-4 hover:text-[#a8863d]"
               >
                 {siteConfig.whatsapp.contactNumberDisplay}
@@ -118,9 +141,10 @@ export function PricingSection() {
           </div>
           {premiumAction.isChariowConfigured && (
             <a
-              href={premiumAction.url}
+              href={effectiveChariowUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackClick('click_chariow_direct')}
               className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#0B1F4B]/20 bg-white px-4 py-2 text-xs font-bold text-[#0B1F4B] transition-colors hover:border-[#0B1F4B]"
             >
               <span>Lien Chariow direct</span>
@@ -136,12 +160,15 @@ export function PricingSection() {
               formula.id,
               `${formula.number} — ${formula.name}`
             );
-            const activePrice = showPromoView
+            const activePrice = effectivePromo
               ? formula.promoPrice
               : formula.normalPrice;
-            const secondaryPrice = showPromoView
+            const secondaryPrice = effectivePromo
               ? formula.normalPrice
               : formula.promoPrice;
+            const targetUrl = action.isChariowConfigured
+              ? chariowUrl
+              : action.url;
 
             return (
               <article
@@ -176,20 +203,22 @@ export function PricingSection() {
                     <p className="font-display text-[clamp(2rem,4vw,2.6rem)] font-extrabold leading-none tracking-tight text-white tabular-figures">
                       {activePrice}
                     </p>
-                    <span
-                      className={`text-sm font-medium tabular-figures sm:text-base ${
-                        showPromoView
-                          ? 'text-white/55 line-through'
-                          : 'text-[#d8ba78]'
-                      }`}
-                    >
-                      {showPromoView
-                        ? secondaryPrice
-                        : `Promo : ${secondaryPrice}`}
-                    </span>
+                    {promoActive && (
+                      <span
+                        className={`text-sm font-medium tabular-figures sm:text-base ${
+                          effectivePromo
+                            ? 'text-white/55 line-through'
+                            : 'text-[#d8ba78]'
+                        }`}
+                      >
+                        {effectivePromo
+                          ? secondaryPrice
+                          : `Promo : ${secondaryPrice}`}
+                      </span>
+                    )}
                   </div>
 
-                  {showPromoView && (
+                  {effectivePromo && (
                     <p className="mt-1.5 text-xs font-semibold text-[#C6A45C] tabular-figures">
                       −{formula.discount} · Tarif 10 premiers inscrits payés
                     </p>
@@ -231,15 +260,17 @@ export function PricingSection() {
                 {/* Bouton Chariow */}
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    const key = formulaClickKeyMap[formula.id];
+                    if (key) trackClick(key);
                     setSelectedOffer({
                       label: `${formula.number} — ${formula.name}`,
                       promoPrice: formula.promoPrice,
                       normalPrice: formula.normalPrice,
-                      chariowUrl: action.url,
-                      showPromoFirst: showPromoView,
-                    })
-                  }
+                      chariowUrl: targetUrl,
+                      showPromoFirst: effectivePromo,
+                    });
+                  }}
                   className={`mt-7 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-center text-sm font-extrabold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 ${
                     formula.highlighted
                       ? 'bg-[#C6A45C] text-[#0B1F4B] shadow-md shadow-black/25 hover:bg-[#d8ba78]'
@@ -304,25 +335,29 @@ export function PricingSection() {
               {/* Prix normal barré + tarif promotionnel mis en évidence */}
               <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
                 <p className="font-display text-[clamp(2.2rem,4.5vw,3rem)] font-extrabold leading-none tracking-tight text-[#C6A45C] tabular-figures">
-                  {showPromoView
+                  {effectivePromo
                     ? saasDeveloperPremium.promoPrice
                     : saasDeveloperPremium.normalPrice}
                 </p>
-                <span
-                  className={`text-base font-medium tabular-figures sm:text-lg ${
-                    showPromoView
-                      ? 'text-white/60 line-through'
-                      : 'text-[#f4deaa]'
-                  }`}
-                >
-                  {showPromoView
-                    ? `Prix normal : ${saasDeveloperPremium.normalPrice}`
-                    : `Promo 10 premiers : ${saasDeveloperPremium.promoPrice}`}
-                </span>
+                {promoActive && (
+                  <span
+                    className={`text-base font-medium tabular-figures sm:text-lg ${
+                      effectivePromo
+                        ? 'text-white/60 line-through'
+                        : 'text-[#f4deaa]'
+                    }`}
+                  >
+                    {effectivePromo
+                      ? `Prix normal : ${saasDeveloperPremium.normalPrice}`
+                      : `Promo 10 premiers : ${saasDeveloperPremium.promoPrice}`}
+                  </span>
+                )}
               </div>
-              <p className="mt-1.5 text-xs font-semibold text-[#f4deaa] tabular-figures sm:text-sm">
-                −{saasDeveloperPremium.discount} · Tarif promotionnel réservé aux 10 premiers inscrits ayant effectivement payé
-              </p>
+              {promoActive && (
+                <p className="mt-1.5 text-xs font-semibold text-[#f4deaa] tabular-figures sm:text-sm">
+                  −{saasDeveloperPremium.discount} · Tarif promotionnel réservé aux 10 premiers inscrits ayant effectivement payé
+                </p>
+              )}
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <button
@@ -341,6 +376,7 @@ export function PricingSection() {
                   href={siteConfig.whatsapp.contactUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackClick('click_whatsapp_contact')}
                   className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#C6A45C]/70 hover:bg-white/10"
                 >
                   <Icon3D name="whatsapp" size="xs" tone="light" />
@@ -447,15 +483,17 @@ export function PricingSection() {
                   </span>
                   <div className="flex items-baseline gap-2 tabular-figures">
                     <span className="font-display text-lg font-extrabold">
-                      {item.promoPrice}
+                      {promoActive ? item.promoPrice : item.normalPrice}
                     </span>
-                    <span
-                      className={`text-xs line-through ${
-                        item.featured ? 'text-white/55' : 'text-[#8a94a8]'
-                      }`}
-                    >
-                      {item.normalPrice}
-                    </span>
+                    {promoActive && (
+                      <span
+                        className={`text-xs line-through ${
+                          item.featured ? 'text-white/55' : 'text-[#8a94a8]'
+                        }`}
+                      >
+                        {item.normalPrice}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -484,7 +522,8 @@ export function PricingSection() {
           </div>
         </div>
 
-        {/* Section promotionnelle des 10 premiers inscrits */}
+        {/* Section promotionnelle des 10 premiers inscrits (masquée si promo désactivée en Admin) */}
+        {promoActive && (
         <div
           id="promotion"
           className="mt-16 overflow-hidden rounded-3xl bg-[#0B1F4B] text-white shadow-xl shadow-[#0B1F4B]/15"
@@ -578,6 +617,7 @@ export function PricingSection() {
             </div>
           </div>
         </div>
+        )}
 
         {/* Options complémentaires */}
         <div id="options" className="mt-16">
@@ -615,15 +655,20 @@ export function PricingSection() {
                 {premiumAction.isChariowConfigured && (
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      trackClick(
+                        idx === 0
+                          ? 'click_option_coaching'
+                          : 'click_option_android'
+                      );
                       setSelectedOffer({
                         label: opt.title,
                         promoPrice: opt.price,
                         normalPrice: opt.price,
-                        chariowUrl: premiumAction.url,
+                        chariowUrl: effectiveChariowUrl,
                         showPromoFirst: false,
-                      })
-                    }
+                      });
+                    }}
                     className="mt-5 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-[#0B1F4B]/20 bg-[#f8fafc] px-4 py-2 text-xs font-bold text-[#0B1F4B] transition-colors hover:border-[#0B1F4B] hover:bg-white sm:text-sm"
                   >
                     <span>Régler cette option via Chariow</span>

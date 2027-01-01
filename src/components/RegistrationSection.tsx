@@ -1,6 +1,7 @@
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { registrationSteps } from '../data/content';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 import { Icon3D, type Icon3DName } from './Icon3D';
 
 const stepIcons: Icon3DName[] = [
@@ -18,6 +19,7 @@ interface RegistrationSectionProps {
 export function RegistrationSection({
   onOpenRegistration,
 }: RegistrationSectionProps) {
+  const { chariowUrl, trackClick } = useSiteSettings();
 
   return (
     <section
@@ -46,6 +48,7 @@ export function RegistrationSection({
               href={siteConfig.whatsapp.contactUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackClick('click_whatsapp_contact')}
               className="font-bold text-[#0B1F4B] underline decoration-[#C6A45C] underline-offset-4 hover:text-[#a8863d]"
             >
               {siteConfig.whatsapp.contactNumberDisplay}
@@ -101,6 +104,7 @@ export function RegistrationSection({
                   href={siteConfig.whatsapp.contactUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackClick('click_whatsapp_contact')}
                   className="whitespace-nowrap font-bold text-[#0B1F4B] underline decoration-[#C6A45C] underline-offset-4 hover:text-[#a8863d]"
                 >
                   {siteConfig.whatsapp.contactNumberDisplay}
@@ -111,9 +115,10 @@ export function RegistrationSection({
           </div>
 
           <a
-            href={siteConfig.chariowLinks.formule1}
+            href={chariowUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackClick('click_chariow_direct')}
             className="mt-4 inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0B1F4B] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#132c66] sm:mt-0 sm:w-auto sm:text-sm"
           >
             <span>Payer via Chariow</span>

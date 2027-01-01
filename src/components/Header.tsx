@@ -1,18 +1,22 @@
-import { useState, useEffect } from 'react';
-import { Home, Menu, X } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Home, Menu, ShieldCheck, X } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { navLinks } from '../data/content';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 import { BrandLogo } from './BrandLogo';
 import { Icon3D } from './Icon3D';
 
 interface HeaderProps {
   onOpenRegistration: () => void;
+  onOpenAdmin: () => void;
 }
 
-export function Header({ onOpenRegistration }: HeaderProps) {
+export function Header({ onOpenRegistration, onOpenAdmin }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState<string>('#accueil');
+  const headerRef = useRef<HTMLElement>(null);
+  const { settings } = useSiteSettings();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 12);
@@ -49,8 +53,20 @@ export function Header({ onOpenRegistration }: HeaderProps) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(e.target as Node)
+      ) {
+        setMenuOpen(false);
+      }
+    };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
   }, []);
 
   const handleNavClick = (href: string) => {
@@ -58,14 +74,23 @@ export function Header({ onOpenRegistration }: HeaderProps) {
     setMenuOpen(false);
   };
 
+  const showAnnouncement =
+    settings.announcementEnabled && settings.announcementText.trim().length > 0;
+
   return (
     <header
+      ref={headerRef}
       className={`sticky top-0 z-40 border-b transition-all duration-200 ${
         scrolled
           ? 'border-[#dfe4ec] bg-white/95 shadow-sm shadow-[#0B1F4B]/6 backdrop-blur-md'
           : 'border-[#edf0f5] bg-white'
       }`}
     >
+      {showAnnouncement && (
+        <div className="bg-[#0B1F4B] px-4 py-2 text-center text-xs font-semibold text-[#f4deaa] sm:text-[13px]">
+          <p className="mx-auto max-w-5xl">{settings.announcementText.trim()}</p>
+        </div>
+      )}
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-6 lg:px-8">
         {/* Zone 1 : Logo circulaire PAC + nom officiel complet (fidèle à la capture de référence) */}
         <a
@@ -124,8 +149,8 @@ export function Header({ onOpenRegistration }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3 : Bouton doré pill Rejoindre WhatsApp + bouton menu mobile */}
-        <div className="flex shrink-0 items-center gap-2.5">
+        {/* Zone 3 : Bouton doré pill Rejoindre WhatsApp + bouton menu 3 barres (mobile & ordinateur) */}
+        <div className="relative flex shrink-0 items-center gap-2.5">
           <button
             type="button"
             onClick={onOpenRegistration}
@@ -138,12 +163,32 @@ export function Header({ onOpenRegistration }: HeaderProps) {
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
+            aria-controls="header-menu-panel"
             aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#dfe4ec] text-[#0B1F4B] transition-colors hover:bg-[#f5f7fa] focus-visible:outline-2 focus-visible:outline-offset-2 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#dfe4ec] text-[#0B1F4B] transition-colors hover:bg-[#f5f7fa] focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
+
+          {/* Menu déroulant ordinateur (3 barres à droite) */}
+          {menuOpen && (
+            <div
+              id="header-menu-panel"
+              className="absolute right-0 top-12 z-50 hidden w-56 overflow-hidden rounded-2xl border border-[#dfe4ec] bg-white p-1.5 shadow-xl shadow-[#0B1F4B]/12 lg:block"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onOpenAdmin();
+                }}
+                className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3.5 py-2 text-left text-sm font-bold text-[#0B1F4B] transition-colors hover:bg-[#fbf8f1]"
+              >
+                <ShieldCheck className="h-4 w-4 text-[#a8863d]" />
+                <span>Admin</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -182,6 +227,17 @@ export function Header({ onOpenRegistration }: HeaderProps) {
                 </a>
               );
             })}
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenAdmin();
+              }}
+              className="flex min-h-[46px] items-center gap-2.5 border-b border-[#edf0f5] text-left text-base font-semibold text-[#0B1F4B] transition-colors hover:text-[#a8863d]"
+            >
+              <ShieldCheck aria-hidden="true" className="h-4 w-4 text-[#a8863d]" />
+              <span>Admin</span>
+            </button>
             <button
               type="button"
               onClick={() => {

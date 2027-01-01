@@ -1,12 +1,18 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { faqItems } from '../data/content';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const { trackClick } = useSiteSettings();
 
   const toggle = (index: number) => {
-    setOpenIndex((current) => (current === index ? null : index));
+    setOpenIndex((current) => {
+      if (current === index) return null;
+      trackClick('click_faq');
+      return index;
+    });
   };
 
   return (

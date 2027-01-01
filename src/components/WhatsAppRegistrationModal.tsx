@@ -2,9 +2,10 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import {
   buildWhatsAppContactUrl,
-  getWhatsAppGroupUrl,
   siteConfig,
 } from '../config/siteConfig';
+import { useSiteSettings } from '../context/SiteSettingsContext';
+import { submitRegistrationToFirestore } from '../firebase/analyticsAndSettings';
 import { Icon3D } from './Icon3D';
 
 export interface RegistrationSubmission {
@@ -48,6 +49,7 @@ export function WhatsAppRegistrationModal({
   const [error, setError] = useState<string | null>(null);
   const [submittedData, setSubmittedData] =
     useState<RegistrationSubmission | null>(null);
+  const { whatsappGroupUrl, trackClick } = useSiteSettings();
 
   useEffect(() => {
     if (!open) return;
@@ -79,7 +81,7 @@ export function WhatsAppRegistrationModal({
 
   if (!open) return null;
 
-  const groupUrl = getWhatsAppGroupUrl();
+  const groupUrl = whatsappGroupUrl;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -120,6 +122,15 @@ export function WhatsAppRegistrationModal({
     } catch {
       // Ignore storage quota errors
     }
+
+    void submitRegistrationToFirestore({
+      fullName: submission.fullName,
+      whatsappNumber: submission.whatsappNumber,
+      email: submission.email,
+      formulaInterest: submission.formulaInterest,
+      hardware: submission.hardware,
+      projectIdea: submission.projectIdea,
+    });
 
     setSubmittedData(submission);
   };
@@ -390,6 +401,7 @@ export function WhatsAppRegistrationModal({
                 href={groupUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackClick('click_whatsapp_group')}
                 className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-[#C6A45C] px-6 py-3 text-sm font-extrabold text-[#0B1F4B] shadow-md shadow-[#C6A45C]/30 transition-colors hover:bg-[#d8ba78]"
               >
                 <Icon3D name="whatsapp" size="xs" tone="light" />
@@ -401,6 +413,7 @@ export function WhatsAppRegistrationModal({
                 href={buildLeadWhatsAppUrl(submittedData)}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackClick('click_whatsapp_contact')}
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#0B1F4B]/20 bg-white px-5 py-2.5 text-xs font-bold text-[#0B1F4B] transition-colors hover:border-[#0B1F4B] sm:text-sm"
               >
                 <span>

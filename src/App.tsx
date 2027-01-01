@@ -14,13 +14,24 @@ import { LegalModal, type LegalDocType } from './components/LegalModal';
 import { HtmlExportModal } from './components/HtmlExportModal';
 import { MobileStickyBar } from './components/MobileStickyBar';
 import { WhatsAppRegistrationModal } from './components/WhatsAppRegistrationModal';
+import { AdminModal } from './components/AdminModal';
+import {
+  SiteSettingsProvider,
+  useSiteSettings,
+} from './context/SiteSettingsContext';
 
-export default function App() {
+function AppShell() {
   const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocType>(null);
   const [htmlExportOpen, setHtmlExportOpen] = useState(false);
   const [registrationModalOpen, setRegistrationModalOpen] = useState(false);
+  const [adminModalOpen, setAdminModalOpen] = useState(false);
 
-  const openRegistration = () => setRegistrationModalOpen(true);
+  const { trackClick } = useSiteSettings();
+
+  const openRegistration = () => {
+    trackClick('click_whatsapp_group');
+    setRegistrationModalOpen(true);
+  };
 
   return (
     <div className="min-h-screen bg-white text-[#0f1b33]">
@@ -31,7 +42,10 @@ export default function App() {
         Aller au contenu principal
       </a>
 
-      <Header onOpenRegistration={openRegistration} />
+      <Header
+        onOpenRegistration={openRegistration}
+        onOpenAdmin={() => setAdminModalOpen(true)}
+      />
 
       <main id="contenu-principal">
         <Hero onOpenRegistration={openRegistration} />
@@ -66,7 +80,20 @@ export default function App() {
         onClose={() => setRegistrationModalOpen(false)}
       />
 
+      <AdminModal
+        open={adminModalOpen}
+        onClose={() => setAdminModalOpen(false)}
+      />
+
       <MobileStickyBar onOpenRegistration={openRegistration} />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <SiteSettingsProvider>
+      <AppShell />
+    </SiteSettingsProvider>
   );
 }
