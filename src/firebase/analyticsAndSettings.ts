@@ -26,6 +26,9 @@ export interface SiteSettings {
   nextSessionDate: string;
   whatsappGroupUrl: string;
   chariowUrl: string;
+  countdownEnabled: boolean;
+  countdownEndAt: string;
+  countdownLabel: string;
 }
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
@@ -35,6 +38,9 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   nextSessionDate: '',
   whatsappGroupUrl: '',
   chariowUrl: '',
+  countdownEnabled: false,
+  countdownEndAt: '',
+  countdownLabel: 'Fin de l’offre de lancement dans :',
 };
 
 export type RegistrationStatus = 'nouveau' | 'contacte' | 'paye' | 'annule';
@@ -183,6 +189,22 @@ function sanitizeHttpsUrl(raw: string): string {
   return /^https:\/\/.+$/.test(trimmed) ? trimmed : '';
 }
 
+const ISO_DATE_RE =
+  /^(|[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\.[0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})?)$/;
+
+export function isValidIsoCountdown(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed) return true;
+  if (trimmed.length > 40 || !ISO_DATE_RE.test(trimmed)) return false;
+  return !Number.isNaN(Date.parse(trimmed));
+}
+
+function sanitizeIsoCountdown(raw: string): string {
+  const trimmed = raw.trim().slice(0, 40);
+  if (!trimmed) return '';
+  return isValidIsoCountdown(trimmed) ? trimmed : '';
+}
+
 function sanitizeRegistrationId(): string {
   const rand =
     typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
@@ -319,6 +341,16 @@ export async function fetchSiteSettings(): Promise<SiteSettings> {
       whatsappGroupUrl:
         typeof data.whatsappGroupUrl === 'string' ? data.whatsappGroupUrl : '',
       chariowUrl: typeof data.chariowUrl === 'string' ? data.chariowUrl : '',
+      countdownEnabled:
+        typeof data.countdownEnabled === 'boolean'
+          ? data.countdownEnabled
+          : false,
+      countdownEndAt:
+        typeof data.countdownEndAt === 'string' ? data.countdownEndAt : '',
+      countdownLabel:
+        typeof data.countdownLabel === 'string'
+          ? data.countdownLabel
+          : DEFAULT_SITE_SETTINGS.countdownLabel,
     };
   } catch {
     return { ...DEFAULT_SITE_SETTINGS };
@@ -336,6 +368,9 @@ export async function saveSiteSettings(
     nextSessionDate: next.nextSessionDate.trim().slice(0, 100),
     whatsappGroupUrl: sanitizeHttpsUrl(next.whatsappGroupUrl),
     chariowUrl: sanitizeHttpsUrl(next.chariowUrl),
+    countdownEnabled: Boolean(next.countdownEnabled),
+    countdownEndAt: sanitizeIsoCountdown(next.countdownEndAt),
+    countdownLabel: next.countdownLabel.trim().slice(0, 100),
     updatedAt: serverTimestamp(),
   };
 

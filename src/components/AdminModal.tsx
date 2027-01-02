@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react
 import { signInWithPopup, signOut } from 'firebase/auth';
 import {
   BarChart3,
+  Clock,
   Download,
   ExternalLink,
   LogOut,
@@ -19,6 +20,7 @@ import {
   fetchAllCounters,
   fetchRecentDailyStats,
   fetchRegistrations,
+  isValidIsoCountdown,
   saveSiteSettings,
   TRACKED_CLICK_EVENTS,
   updateRegistrationStatus,
@@ -108,6 +110,27 @@ function toSafeWhatsappHref(rawPhone: string, fullName: string): string {
 function escapeCsvCell(value: string): string {
   const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
   return `"${safe.replace(/"/g, '""')}"`;
+}
+
+function toDatetimeLocalValue(iso: string): string {
+  if (!iso) return '';
+  const ms = Date.parse(iso);
+  if (Number.isNaN(ms)) return '';
+  const dt = new Date(ms);
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, '0');
+  const d = String(dt.getDate()).padStart(2, '0');
+  const hh = String(dt.getHours()).padStart(2, '0');
+  const mm = String(dt.getMinutes()).padStart(2, '0');
+  return `${y}-${m}-${d}T${hh}:${mm}`;
+}
+
+function fromDatetimeLocalValue(localVal: string): string {
+  const trimmed = localVal.trim();
+  if (!trimmed) return '';
+  const dt = new Date(trimmed);
+  if (Number.isNaN(dt.getTime())) return '';
+  return dt.toISOString();
 }
 
 export function AdminModal({ open, onClose }: AdminModalProps) {
@@ -330,6 +353,22 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
       setSaveFeedback({
         type: 'error',
         text: 'Le lien Chariow doit commencer par https:// ou rester vide.',
+      });
+      return;
+    }
+
+    const countdownEndTrim = formState.countdownEndAt.trim();
+    if (formState.countdownEnabled && !countdownEndTrim) {
+      setSaveFeedback({
+        type: 'error',
+        text: 'Choisis une date et une heure de fin pour activer le compte à rebours.',
+      });
+      return;
+    }
+    if (countdownEndTrim && !isValidIsoCountdown(countdownEndTrim)) {
+      setSaveFeedback({
+        type: 'error',
+        text: 'La date de fin du compte à rebours n’est pas valide.',
       });
       return;
     }
@@ -593,6 +632,26 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                         {settings.promoActive
                           ? 'Les tarifs promotionnels sont actuellement affichés à tous les visiteurs.'
                           : 'Seuls les tarifs normaux sont actuellement affichés sur la page.'}
+                      </p>
+                      <p className="mt-1 text-xs font-medium text-[#0B1F4B]">
+                        Compte à rebours :{' '}
+                        <span
+                          className={
+                            settings.countdownEnabled &&
+                            settings.countdownEndAt &&
+                            Date.parse(settings.countdownEndAt) > Date.now()
+                              ? 'font-bold text-emerald-700'
+                              : 'text-[#5c6880]'
+                          }
+                        >
+                          {settings.countdownEnabled && settings.countdownEndAt
+                            ? Date.parse(settings.countdownEndAt) > Date.now()
+                              ? `ACTIF (fin le ${formatTimestamp(
+                                  new Date(settings.countdownEndAt)
+                                )})`
+                              : 'EXPIRÉ (masqué automatiquement)'
+                            : 'Désactivé'}
+                        </span>
                       </p>
                     </div>
                     <button
@@ -916,6 +975,115 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                       className="mt-1 h-5 w-5 shrink-0 accent-[#0B1F4B]"
                     />
                   </label>
+
+                  {/* Countdown Timer Settings */}
+                  <div className="space-y-3 rounded-xl border border-[#2563EB]/35 bg-[#f4f7fb] p-4">
+                    <label className="flex cursor-pointer items-start justify-between gap-4">
+                      <div className="flex items-start gap-2.5">
+                        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
+                        <div>
+                          <p className="font-display text-sm font-extrabold text-[#0B1F4B]">
+                            Compte à rebours réel (urgence)
+                          </p>
+                          <p className="mt-0.5 text-xs text-[#475569]">
+                            Affiche un vrai compte à rebours basé sur la date et
+                            l’heure ci-dessous (Hero + bandeau promo). Il se
+                            masque automatiquement une fois l’échéance passée.
+                          </p>
+                        </div>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={formState.countdownEnabled}
+                        onChange={(e) =>
+                          setFormState((prev) => ({
+                            ...prev,
+                            countdownEnabled: e.target.checked,
+                          }))
+                        }
+                        className="mt-1 h-5 w-5 shrink-0 accent-[#2563EB]"
+                      />
+                    </label>
+
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="admin-countdown-end"
+                          className="block font-display text-xs font-bold text-[#0B1F4B]"
+                        >
+                          Date et heure de fin
+                        </label>
+                        <input
+                          id="admin-countdown-end"
+                          type="datetime-local"
+                          value={toDatetimeLocalValue(formState.countdownEndAt)}
+                          onChange={(e) =>
+                            setFormState((prev) => ({
+                              ...prev,
+                              countdownEndAt: fromDatetimeLocalValue(
+                                e.target.value
+                              ),
+                            }))
+                          }
+                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#dfe4ec] bg-white px-3.5 text-sm text-[#0B1F4B] focus:border-[#2563EB] focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="admin-countdown-label"
+                          className="block font-display text-xs font-bold text-[#0B1F4B]"
+                        >
+                          Texte affiché au-dessus
+                        </label>
+                        <input
+                          id="admin-countdown-label"
+                          type="text"
+                          maxLength={100}
+                          value={formState.countdownLabel}
+                          onChange={(e) =>
+                            setFormState((prev) => ({
+                              ...prev,
+                              countdownLabel: e.target.value,
+                            }))
+                          }
+                          placeholder="Fin de l’offre de lancement dans :"
+                          className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#dfe4ec] bg-white px-3.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#2563EB] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    {formState.countdownEndAt && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                        <span
+                          className={
+                            Date.parse(formState.countdownEndAt) > Date.now()
+                              ? 'font-semibold text-emerald-700'
+                              : 'font-semibold text-slate-600'
+                          }
+                        >
+                          {Date.parse(formState.countdownEndAt) > Date.now()
+                            ? `Échéance programmée : ${formatTimestamp(
+                                new Date(formState.countdownEndAt)
+                              )}`
+                            : 'Cette date est déjà passée — le compte à rebours restera masqué.'}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setFormState((prev) => ({
+                              ...prev,
+                              countdownEnabled: false,
+                              countdownEndAt: '',
+                            }))
+                          }
+                          className="font-semibold text-[#2563EB] underline-offset-2 hover:underline"
+                        >
+                          Effacer la date
+                        </button>
+                      </div>
+                    )}
+                  </div>
 
                   {/* Announcement Banner */}
                   <div className="space-y-3 rounded-xl border border-[#dfe4ec] bg-[#f8fafc] p-4">

@@ -3,6 +3,7 @@ import { siteConfig } from '../config/siteConfig';
 import { heroContent } from '../data/content';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { BrandLogo } from './BrandLogo';
+import { CountdownTimer } from './CountdownTimer';
 import { Icon3D, type Icon3DName } from './Icon3D';
 
 interface HeroProps {
@@ -94,6 +95,14 @@ export function Hero({ onOpenRegistration }: HeroProps) {
                 </span>
               )}
             </div>
+
+            {settings.countdownEnabled && settings.countdownEndAt.trim() && (
+              <CountdownTimer
+                endAt={settings.countdownEndAt}
+                label={settings.countdownLabel}
+                variant="hero"
+              />
+            )}
 
             {/* Deux boutons clairs */}
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">

@@ -3,6 +3,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { getFormulaAction, siteConfig } from '../config/siteConfig';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import type { ClickEventKey } from '../firebase/analyticsAndSettings';
+import { CountdownTimer } from './CountdownTimer';
 import { Icon3D } from './Icon3D';
 import {
   PaymentReminderModal,
@@ -24,7 +25,7 @@ const formulaSummaryBoxes: Record<string, string> = {
 };
 
 export function PricingSection() {
-  const { promoActive, chariowUrl, trackClick } = useSiteSettings();
+  const { promoActive, chariowUrl, settings, trackClick } = useSiteSettings();
   const [showPromoView, setShowPromoView] = useState(promoActive);
   const [selectedOffer, setSelectedOffer] =
     useState<SelectedPaymentOffer | null>(null);
@@ -585,6 +586,14 @@ export function PricingSection() {
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </button>
             </div>
+
+            {settings.countdownEnabled && settings.countdownEndAt.trim() && (
+              <CountdownTimer
+                endAt={settings.countdownEndAt}
+                label={settings.countdownLabel}
+                variant="banner"
+              />
+            )}
 
             <div className="mt-8 overflow-x-auto rounded-2xl border border-white/15">
               <table className="w-full min-w-[560px] border-collapse text-left text-sm">

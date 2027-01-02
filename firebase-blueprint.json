@@ -35,6 +35,21 @@
           "pattern": "^(|https://.+)$",
           "description": "Override URL for the Chariow payment link."
         },
+        "countdownEnabled": {
+          "type": "boolean",
+          "description": "Whether the real countdown timer is displayed to visitors."
+        },
+        "countdownEndAt": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})?)$",
+          "description": "ISO-8601 end date/time for the countdown timer, or empty string."
+        },
+        "countdownLabel": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Short label displayed above or beside the countdown timer."
+        },
         "updatedAt": {
           "type": "string",
           "format": "date-time",
@@ -48,6 +63,9 @@
         "nextSessionDate",
         "whatsappGroupUrl",
         "chariowUrl",
+        "countdownEnabled",
+        "countdownEndAt",
+        "countdownLabel",
         "updatedAt"
       ]
     },
