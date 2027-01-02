@@ -60,19 +60,19 @@ export function Icon3D({
 
   const baseTop =
     tone === 'gold'
-      ? '#F4DEAA'
+      ? '#7DD3FC'
       : tone === 'light'
       ? '#FFFFFF'
       : '#1B3A7D';
   const baseMid =
     tone === 'gold'
-      ? '#C6A45C'
+      ? '#2563EB'
       : tone === 'light'
       ? '#EBF0F8'
       : '#0E2457';
   const baseBottom =
     tone === 'gold'
-      ? '#8F6E2B'
+      ? '#1E3A8A'
       : tone === 'light'
       ? '#C9D4E6'
       : '#071433';
@@ -81,7 +81,7 @@ export function Icon3D({
       ? 'rgba(255,255,255,0.75)'
       : tone === 'light'
       ? 'rgba(255,255,255,0.95)'
-      : 'rgba(198,164,92,0.55)';
+      : 'rgba(56,189,248,0.55)';
 
   return (
     <svg
@@ -106,9 +106,9 @@ export function Icon3D({
           <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
         <linearGradient id={`gold-${uid}`} x1="18" y1="14" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFF0C4" />
-          <stop offset="45%" stopColor="#D4B26A" />
-          <stop offset="100%" stopColor="#8A6520" />
+          <stop offset="0%" stopColor="#BAE6FD" />
+          <stop offset="45%" stopColor="#38BDF8" />
+          <stop offset="100%" stopColor="#0284C7" />
         </linearGradient>
         <linearGradient id={`blue-${uid}`} x1="16" y1="14" x2="48" y2="48" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#7DD3FC" />
@@ -151,7 +151,7 @@ export function Icon3D({
         {name === 'sparkle' && (
           <>
             <path d="M32 13L35.8 25.2L48 29L35.8 32.8L32 45L28.2 32.8L16 29L28.2 25.2L32 13Z" fill={`url(#gold-${uid})`} />
-            <path d="M32 13L35.8 25.2L32 29V13Z" fill="#FFF8E1" fillOpacity="0.6" />
+            <path d="M32 13L35.8 25.2L32 29V13Z" fill="#E0F2FE" fillOpacity="0.65" />
             <circle cx="44" cy="18" r="3.5" fill={`url(#white-${uid})`} />
             <circle cx="20" cy="40" r="2.5" fill={`url(#blue-${uid})`} />
           </>
@@ -181,7 +181,7 @@ export function Icon3D({
             <rect x="13" y="16" width="38" height="27" rx="5" fill={`url(#white-${uid})`} />
             <rect x="13" y="16" width="38" height="7" rx="3.5" fill={`url(#blue-${uid})`} />
             <circle cx="18.5" cy="19.5" r="1.4" fill="#FFFFFF" />
-            <circle cx="23" cy="19.5" r="1.4" fill="#FDE68A" />
+            <circle cx="23" cy="19.5" r="1.4" fill="#BAE6FD" />
             <path
               d="M26 28.5L21 33L26 37.5M38 28.5L43 33L38 37.5M33.5 27L30.5 39"
               stroke={`url(#gold-${uid})`}
@@ -197,7 +197,7 @@ export function Icon3D({
             <path d="M17 34V40C17 43.3 23.7 46 32 46C40.3 46 47 43.3 47 40V34H17Z" fill={`url(#blue-${uid})`} />
             <ellipse cx="32" cy="34" rx="15" ry="5.5" fill="#93C5FD" />
             <path d="M17 26V31.5C17 34.8 23.7 37.5 32 37.5C40.3 37.5 47 34.8 47 31.5V26H17Z" fill={`url(#gold-${uid})`} />
-            <ellipse cx="32" cy="26" rx="15" ry="5.5" fill="#FDE68A" />
+            <ellipse cx="32" cy="26" rx="15" ry="5.5" fill="#BAE6FD" />
             <path d="M17 18V23C17 26.3 23.7 29 32 29C40.3 29 47 26.3 47 23V18H17Z" fill={`url(#white-${uid})`} />
             <ellipse cx="32" cy="18" rx="15" ry="5.5" fill="#FFFFFF" />
             <circle cx="23" cy="18" r="1.6" fill="#2563EB" />

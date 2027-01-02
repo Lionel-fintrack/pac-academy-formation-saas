@@ -48,7 +48,7 @@ const STATUS_LABELS: Record<RegistrationStatus, string> = {
 
 const STATUS_STYLES: Record<RegistrationStatus, string> = {
   nouveau: 'bg-blue-50 text-[#0B1F4B] border-blue-200',
-  contacte: 'bg-amber-50 text-amber-800 border-amber-200',
+  contacte: 'bg-sky-50 text-sky-800 border-sky-200',
   paye: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   annule: 'bg-slate-100 text-slate-600 border-slate-200',
 };
@@ -360,17 +360,17 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
       onClick={onClose}
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#C6A45C]/50 bg-[#f5f7fa] shadow-2xl"
+        className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#2563EB]/50 bg-[#f5f7fa] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between gap-4 bg-[#0B1F4B] px-5 py-4 text-white sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C6A45C]/50 bg-[#C6A45C]/15 text-[#C6A45C]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2563EB]/50 bg-[#2563EB]/15 text-[#38BDF8]">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-display text-[11px] font-semibold uppercase tracking-[0.08em] text-[#C6A45C]">
+              <p className="font-display text-[11px] font-semibold uppercase tracking-[0.08em] text-[#38BDF8]">
                 Espace Administration
               </p>
               <h2
@@ -425,8 +425,8 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
           </div>
         ) : !authUser ? (
           <div className="flex flex-1 flex-col items-center justify-center bg-white px-6 py-14 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#C6A45C]/40 bg-[#fbf8f1] text-[#0B1F4B]">
-              <ShieldCheck className="h-8 w-8 text-[#a8863d]" />
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#2563EB]/40 bg-[#EEF4FF] text-[#0B1F4B]">
+              <ShieldCheck className="h-8 w-8 text-[#2563EB]" />
             </div>
             <h3 className="mt-5 font-display text-xl font-extrabold text-[#0B1F4B]">
               Connexion administrateur sécurisée
@@ -448,7 +448,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
               type="button"
               onClick={() => void handleGoogleSignIn()}
               disabled={signingIn}
-              className="mt-6 inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-[#C6A45C] px-7 py-3 text-sm font-extrabold text-[#0B1F4B] shadow-md shadow-[#C6A45C]/30 transition-colors hover:bg-[#d8ba78] disabled:opacity-60"
+              className="mt-6 inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-[#2563EB] px-7 py-3 text-sm font-extrabold text-white shadow-md shadow-[#2563EB]/30 transition-colors hover:bg-[#1D4ED8] disabled:opacity-60"
             >
               <span>
                 {signingIn ? 'Connexion en cours...' : 'Se connecter avec Google'}
@@ -499,7 +499,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                     onClick={() => setTab(item.id)}
                     className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-3.5 pb-3 pt-1.5 text-xs font-bold transition-colors sm:text-sm ${
                       active
-                        ? 'border-[#C6A45C] text-[#0B1F4B]'
+                        ? 'border-[#2563EB] text-[#0B1F4B]'
                         : 'border-transparent text-[#5c6880] hover:text-[#0B1F4B]'
                     }`}
                   >
@@ -553,7 +553,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                       <p className="text-xs font-semibold text-[#5c6880]">
                         Taux de clic
                       </p>
-                      <p className="mt-1.5 font-display text-2xl font-extrabold text-[#a8863d] tabular-figures sm:text-3xl">
+                      <p className="mt-1.5 font-display text-2xl font-extrabold text-[#2563EB] tabular-figures sm:text-3xl">
                         {ctr} %
                       </p>
                       <p className="mt-1 text-[11px] text-[#5c6880]">
@@ -561,11 +561,11 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                       </p>
                     </div>
 
-                    <div className="rounded-2xl border border-[#C6A45C]/50 bg-[#0B1F4B] p-4 text-white">
-                      <p className="text-xs font-semibold text-[#f4deaa]">
+                    <div className="rounded-2xl border border-[#2563EB]/50 bg-[#0B1F4B] p-4 text-white">
+                      <p className="text-xs font-semibold text-[#38BDF8]">
                         Places payées
                       </p>
-                      <p className="mt-1.5 font-display text-2xl font-extrabold text-[#C6A45C] tabular-figures sm:text-3xl">
+                      <p className="mt-1.5 font-display text-2xl font-extrabold text-[#38BDF8] tabular-figures sm:text-3xl">
                         {paidCount}
                       </p>
                       <p className="mt-1 text-[11px] text-white/75 tabular-figures">
@@ -616,7 +616,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                           Visites
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="h-2.5 w-2.5 rounded-sm bg-[#C6A45C]" />
+                          <span className="h-2.5 w-2.5 rounded-sm bg-[#2563EB]" />
                           Clics
                         </span>
                       </div>
@@ -637,7 +637,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                             />
                             <div
                               title={`${day.clicks} clic(s)`}
-                              className={`w-3 rounded-t-md bg-[#C6A45C] transition-all sm:w-4 ${getBarHeightClass(
+                              className={`w-3 rounded-t-md bg-[#2563EB] transition-all sm:w-4 ${getBarHeightClass(
                                 day.clicks / maxDailyValue
                               )}`}
                             />
@@ -669,7 +669,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                         Compteurs réels cumulés depuis la mise en ligne.
                       </p>
                     </div>
-                    <span className="font-display text-xs font-extrabold text-[#a8863d] tabular-figures">
+                    <span className="font-display text-xs font-extrabold text-[#2563EB] tabular-figures">
                       Total : {totalClicks} clics
                     </span>
                   </div>
@@ -694,7 +694,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                             <div
                               className={`h-full rounded-full ${
                                 item.category === 'Formules'
-                                  ? 'bg-[#C6A45C]'
+                                  ? 'bg-[#2563EB]'
                                   : 'bg-[#0B1F4B]'
                               } ${getWidthClass(ratio)}`}
                             />
@@ -736,7 +736,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                       type="button"
                       onClick={handleExportCsv}
                       disabled={registrations.length === 0}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#C6A45C] px-4 py-2 text-xs font-extrabold text-[#0B1F4B] transition-colors hover:bg-[#d8ba78] disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-4 py-2 text-xs font-extrabold text-white transition-colors hover:bg-[#1D4ED8] disabled:opacity-50"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>Exporter CSV</span>
@@ -803,7 +803,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                                     e.target.value as RegistrationStatus
                                   )
                                 }
-                                className="min-h-[38px] rounded-lg border border-[#dfe4ec] bg-[#f8fafc] px-2.5 text-xs font-bold text-[#0B1F4B] focus:border-[#C6A45C] focus:outline-none"
+                                className="min-h-[38px] rounded-lg border border-[#dfe4ec] bg-[#f8fafc] px-2.5 text-xs font-bold text-[#0B1F4B] focus:border-[#2563EB] focus:outline-none"
                               >
                                 <option value="nouveau">Nouveau</option>
                                 <option value="contacte">Contacté</option>
@@ -893,7 +893,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                   )}
 
                   {/* Promo Toggle */}
-                  <label className="flex cursor-pointer items-start justify-between gap-4 rounded-xl border border-[#C6A45C]/45 bg-[#fbf8f1] p-4">
+                  <label className="flex cursor-pointer items-start justify-between gap-4 rounded-xl border border-[#2563EB]/45 bg-[#EEF4FF] p-4">
                     <div>
                       <p className="font-display text-sm font-extrabold text-[#0B1F4B]">
                         Promotion 10 premiers inscrits
@@ -946,7 +946,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                         }))
                       }
                       placeholder="Ex. Prochaine session en direct : lundi 12 janvier à 19h (heure Cameroun)"
-                      className="min-h-[44px] w-full rounded-xl border border-[#dfe4ec] bg-white px-3.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#C6A45C] focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border border-[#dfe4ec] bg-white px-3.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#2563EB] focus:outline-none"
                     />
                   </div>
 
@@ -970,7 +970,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                         }))
                       }
                       placeholder="Ex. 15 janvier 2027"
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#C6A45C] focus:bg-white focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
                     />
                   </div>
 
@@ -995,7 +995,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                           }))
                         }
                         placeholder="Laisser vide pour garder le lien officiel"
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#C6A45C] focus:bg-white focus:outline-none"
+                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
                       />
                     </div>
 
@@ -1018,7 +1018,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                           }))
                         }
                         placeholder="Laisser vide pour garder le lien officiel"
-                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#C6A45C] focus:bg-white focus:outline-none"
+                        className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#2563EB] focus:bg-white focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1027,7 +1027,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
                     <button
                       type="submit"
                       disabled={savingSettings}
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#C6A45C] px-7 py-2.5 text-sm font-extrabold text-[#0B1F4B] shadow-md shadow-[#C6A45C]/30 transition-colors hover:bg-[#d8ba78] disabled:opacity-60"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#2563EB] px-7 py-2.5 text-sm font-extrabold text-white shadow-md shadow-[#2563EB]/30 transition-colors hover:bg-[#1D4ED8] disabled:opacity-60"
                     >
                       <Save className="h-4 w-4" />
                       <span>

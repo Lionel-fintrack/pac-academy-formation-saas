@@ -15,7 +15,7 @@ export function ToolsSection() {
   return (
     <section
       id="outils"
-      className="border-t border-[#dfe4ec] bg-[#f8fafc] py-16 sm:py-20 lg:py-24"
+      className="border-t border-[#e2e8f0] bg-[#f4f7fb] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -23,7 +23,7 @@ export function ToolsSection() {
             <div className="flex items-center gap-3">
               <span
                 aria-hidden="true"
-                className="h-7 w-1.5 rounded-full bg-[#C6A45C]"
+                className="h-7 w-1.5 rounded-full bg-[#2563EB]"
               />
               <h2 className="font-display text-[clamp(1.75rem,3vw,2.25rem)] font-extrabold leading-tight tracking-tight text-[#0B1F4B]">
                 {toolsSection.title}
@@ -46,10 +46,10 @@ export function ToolsSection() {
             return (
               <article
                 key={tool.id}
-                className={`flex flex-col rounded-2xl border p-5 transition-colors duration-150 ${
+                className={`flex flex-col rounded-xl border p-5 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#0B1F4B]/6 ${
                   isBonus
-                    ? 'border-[#C6A45C]/60 bg-[#fbf8f1] sm:col-span-2'
-                    : 'border-[#dfe4ec] bg-white hover:border-[#C6A45C]/60'
+                    ? 'border-[#2563EB]/70 bg-[#EEF4FF] sm:col-span-2'
+                    : 'border-[#e2e8f0] bg-white hover:border-[#2563EB]/65'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -59,7 +59,7 @@ export function ToolsSection() {
                     tone={isBonus ? 'gold' : 'navy'}
                   />
                   {tool.statusNote && (
-                    <span className="text-right text-[11px] font-bold text-[#a8863d]">
+                    <span className="text-right text-[11px] font-bold text-[#2563EB]">
                       {tool.statusNote}
                     </span>
                   )}
@@ -85,7 +85,7 @@ export function ToolsSection() {
           </div>
           <a
             href="#android"
-            className="mt-4 inline-flex shrink-0 whitespace-nowrap font-display text-sm font-bold text-[#0B1F4B] underline decoration-[#C6A45C] underline-offset-4 hover:text-[#a8863d] sm:mt-0"
+            className="mt-4 inline-flex shrink-0 whitespace-nowrap font-display text-sm font-bold text-[#0B1F4B] underline decoration-[#2563EB] underline-offset-4 hover:text-[#2563EB] sm:mt-0"
           >
             Voir l’atelier Android ↓
           </a>

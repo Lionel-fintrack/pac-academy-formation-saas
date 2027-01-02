@@ -71,7 +71,7 @@ export function LegalModal({ activeDoc, onClose }: LegalModalProps) {
                 href={siteConfig.whatsapp.contactUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#0B1F4B] underline decoration-[#C6A45C] underline-offset-4"
+                className="font-medium text-[#0B1F4B] underline decoration-[#2563EB] underline-offset-4"
               >
                 {siteConfig.whatsapp.contactNumberDisplay}
               </a>
@@ -123,7 +123,7 @@ export function LegalModal({ activeDoc, onClose }: LegalModalProps) {
                 href={siteConfig.whatsapp.contactUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#0B1F4B] underline decoration-[#C6A45C] underline-offset-4"
+                className="font-medium text-[#0B1F4B] underline decoration-[#2563EB] underline-offset-4"
               >
                 {siteConfig.whatsapp.contactNumberDisplay}
               </a>

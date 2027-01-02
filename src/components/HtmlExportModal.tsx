@@ -122,7 +122,7 @@ export function HtmlExportModal({ open, onClose }: HtmlExportModalProps) {
             type="button"
             onClick={handleCopy}
             disabled={!htmlContent || loading}
-            className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#C6A45C] px-5 py-2.5 text-sm font-bold text-[#0B1F4B] transition-colors hover:bg-[#d8ba78] disabled:opacity-50"
+            className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#1D4ED8] disabled:opacity-50"
           >
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             <span>{copied ? 'Code HTML copié !' : 'Copier tout le code HTML'}</span>
@@ -142,7 +142,7 @@ export function HtmlExportModal({ open, onClose }: HtmlExportModalProps) {
               readOnly
               value={htmlContent}
               aria-label="Code HTML autonome pour Google Stitch"
-              className="h-72 w-full resize-none rounded-xl border border-[#dfe4ec] bg-[#f5f7fa] p-4 font-mono text-xs leading-relaxed text-[#0f1b33] focus:outline-2 focus:outline-[#C6A45C] sm:h-80"
+              className="h-72 w-full resize-none rounded-xl border border-[#dfe4ec] bg-[#f5f7fa] p-4 font-mono text-xs leading-relaxed text-[#0f1b33] focus:outline-2 focus:outline-[#2563EB] sm:h-80"
             />
           )}
         </div>

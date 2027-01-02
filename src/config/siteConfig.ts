@@ -25,7 +25,7 @@ export const siteConfig = {
      * Emplacement prévu pour le logo officiel.
      * Exemple une fois fourni : '/assets/logo-paca.png' ou import local.
      * Tant que cette valeur est vide, un monogramme vectoriel sobre aux couleurs
-     * bleu marine (#0B1F4B) et doré (#C6A45C) est affiché.
+     * bleu marine (#0B1F4B) et doré (#2563eb) est affiché.
      */
     logoUrl: './assets/aistudio/FB_IMG_1798729571036_9593ba87.jpg',
   },

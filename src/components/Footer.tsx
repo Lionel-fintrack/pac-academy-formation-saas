@@ -33,7 +33,7 @@ export function Footer({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-72 w-[560px] -translate-x-1/2 rounded-full bg-[#C6A45C]/12 blur-3xl"
+          className="pointer-events-none absolute left-1/2 top-0 h-72 w-[560px] -translate-x-1/2 rounded-full bg-[#2563EB]/12 blur-3xl"
         />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -49,7 +49,7 @@ export function Footer({
                     <p
                       key={index}
                       className={
-                        index === 2 ? 'font-semibold text-[#f4deaa]' : undefined
+                        index === 2 ? 'font-semibold text-[#38BDF8]' : undefined
                       }
                     >
                       {paragraph}
@@ -62,7 +62,7 @@ export function Footer({
             <button
               type="button"
               onClick={onOpenRegistration}
-              className="inline-flex min-h-[54px] w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#C6A45C] px-7 py-3 text-sm font-extrabold tracking-[0.02em] text-[#0B1F4B] shadow-lg shadow-black/25 transition-colors hover:bg-[#d8ba78] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
+              className="inline-flex min-h-[54px] w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#2563EB] px-7 py-3 text-sm font-extrabold tracking-[0.02em] text-white shadow-lg shadow-black/25 transition-colors hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
             >
               <Icon3D name="whatsapp" size="xs" tone="light" />
               <span>{finalCtaContent.cta}</span>
@@ -96,7 +96,7 @@ export function Footer({
 
             {/* Navigation */}
             <div className="md:col-span-3">
-              <p className="font-display text-xs font-semibold tracking-[0.06em] text-[#C6A45C]">
+              <p className="font-display text-xs font-semibold tracking-[0.06em] text-[#38BDF8]">
                 Navigation
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-white/75">
@@ -115,7 +115,7 @@ export function Footer({
 
             {/* Contact & légal */}
             <div className="md:col-span-4">
-              <p className="font-display text-xs font-semibold tracking-[0.06em] text-[#C6A45C]">
+              <p className="font-display text-xs font-semibold tracking-[0.06em] text-[#38BDF8]">
                 Contact &amp; informations
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-white/75">
@@ -161,7 +161,7 @@ export function Footer({
                   <button
                     type="button"
                     onClick={onOpenHtmlExport}
-                    className="text-left text-[#d8ba78] transition-colors hover:text-white"
+                    className="text-left text-[#38BDF8] transition-colors hover:text-white"
                   >
                     Exporter la version HTML (Google Stitch)
                   </button>
@@ -180,7 +180,7 @@ export function Footer({
                 type="button"
                 onClick={scrollToTop}
                 aria-label="Revenir en haut de la page"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-[#d8ba78] transition-colors hover:border-[#C6A45C] hover:bg-[#C6A45C] hover:text-[#0B1F4B]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-[#38BDF8] transition-colors hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
               >
                 <ArrowUp className="h-4 w-4" />
               </button>

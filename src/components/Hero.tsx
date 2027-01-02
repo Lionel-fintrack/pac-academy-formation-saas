@@ -19,7 +19,7 @@ export function Hero({ onOpenRegistration }: HeroProps) {
       id="accueil"
       className="relative overflow-hidden border-b border-[#edf0f5] bg-white text-[#0B1F4B]"
     >
-      {/* Courbe architecturale discrète bleu marine & doré sur la droite */}
+      {/* Courbe architecturale discrète bleu nuit & bleu vif sur la droite */}
       <svg
         aria-hidden="true"
         viewBox="0 0 800 600"
@@ -32,8 +32,8 @@ export function Hero({ onOpenRegistration }: HeroProps) {
           fillOpacity="0.96"
         />
         <path
-          d="M245 600C395 502 545 375 800 198V220C560 390 420 510 280 600H245Z"
-          fill="#C6A45C"
+          d="M250 600C398 503 546 376 800 202V220C560 390 420 510 280 600H250Z"
+          fill="#2563EB"
         />
       </svg>
 
@@ -50,46 +50,46 @@ export function Hero({ onOpenRegistration }: HeroProps) {
             <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
               <BrandLogo variant="light" size="xl" />
               <div className="min-w-0">
-                <h1 className="font-display text-[clamp(2rem,4.1vw,3.35rem)] font-extrabold uppercase leading-[1.06] tracking-tight text-[#0B1F4B]">
+                <h1 className="font-display text-[clamp(2.25rem,4.6vw,3.75rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] text-[#0B1F4B]">
                   Project Achievement{' '}
-                  <span className="text-[#b88f38]">Consulting Academy</span>
+                  <span className="text-[#2563EB]">Consulting Academy</span>
                 </h1>
-                <p className="mt-2.5 text-sm italic text-[#3b4760] sm:text-base">
+                <p className="mt-2.5 text-sm italic text-[#475569] sm:text-base">
                   {siteConfig.brand.signature}
                 </p>
               </div>
             </div>
 
-            <p className="mt-6 max-w-xl text-base leading-[1.7] text-[#3b4760] sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-[1.7] text-[#475569] sm:text-[17px]">
               {heroContent.subheadline}
             </p>
 
             {/* Tarif affiché dynamiquement selon l'activation de la promotion */}
-            <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-4 border-[#C6A45C] pl-4">
+            <div className="mt-6 flex max-w-xl flex-wrap items-baseline gap-x-3 gap-y-1 rounded-r-xl border-l-4 border-[#2563EB] bg-[#EEF4FF] px-4 py-3">
               {promoActive ? (
                 <>
-                  <span className="text-xs font-semibold uppercase tracking-[0.05em] text-[#5c6880]">
+                  <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#475569]">
                     Tarif lancement (10 premiers) :
                   </span>
-                  <span className="font-display text-xl font-extrabold text-[#0B1F4B] tabular-figures sm:text-2xl">
+                  <span className="font-mono text-lg font-semibold text-[#0B1F4B] tabular-figures sm:text-xl">
                     Dès 25 000 FCFA
                   </span>
-                  <span className="text-sm text-[#8a94a8] line-through tabular-figures">
+                  <span className="font-mono text-sm text-[#8a94a8] line-through tabular-figures">
                     35 000 FCFA
                   </span>
                 </>
               ) : (
                 <>
-                  <span className="text-xs font-semibold uppercase tracking-[0.05em] text-[#5c6880]">
+                  <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#475569]">
                     Formules à partir de :
                   </span>
-                  <span className="font-display text-xl font-extrabold text-[#0B1F4B] tabular-figures sm:text-2xl">
+                  <span className="font-mono text-lg font-semibold text-[#0B1F4B] tabular-figures sm:text-xl">
                     Dès 35 000 FCFA
                   </span>
                 </>
               )}
               {nextSessionDate && (
-                <span className="w-full text-xs font-semibold text-[#a8863d]">
+                <span className="w-full text-xs font-semibold text-[#2563EB]">
                   Prochaine session : {nextSessionDate}
                 </span>
               )}
@@ -100,7 +100,7 @@ export function Hero({ onOpenRegistration }: HeroProps) {
               <button
                 type="button"
                 onClick={onOpenRegistration}
-                className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full bg-[#C6A45C] px-7 py-3 text-center text-xs font-extrabold tracking-[0.03em] text-[#0B1F4B] shadow-md shadow-[#C6A45C]/30 transition-all duration-150 hover:bg-[#d8ba78] focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-sm"
+                className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full bg-[#2563EB] px-7 py-3 text-center text-xs font-extrabold tracking-[0.03em] text-white shadow-md shadow-[#2563EB]/30 transition-all duration-150 hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-sm"
               >
                 <Icon3D name="whatsapp" size="xs" tone="light" />
                 <span>{heroContent.primaryCta}</span>
@@ -119,7 +119,7 @@ export function Hero({ onOpenRegistration }: HeroProps) {
 
           {/* Colonne droite : Flyer officiel PAC Academy */}
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <figure className="w-full max-w-[420px] overflow-hidden rounded-3xl border-2 border-[#C6A45C]/65 bg-[#081739] p-2.5 shadow-2xl shadow-[#0B1F4B]/25">
+            <figure className="w-full max-w-[420px] overflow-hidden rounded-3xl border border-[#38BDF8]/45 bg-[#071433] p-2.5 shadow-2xl shadow-[#0B1F4B]/22">
               <div className="aspect-square w-full overflow-hidden rounded-2xl bg-[#0B1F4B]">
                 <img
                   src={siteConfig.media.officialFlyer}
@@ -134,7 +134,7 @@ export function Hero({ onOpenRegistration }: HeroProps) {
                 </span>
                 <a
                   href="#tarifs"
-                  className="shrink-0 whitespace-nowrap font-display text-xs font-bold text-[#d8ba78] transition-colors hover:text-white"
+                  className="shrink-0 whitespace-nowrap font-display text-xs font-bold text-[#38BDF8] transition-colors hover:text-white"
                 >
                   Voir les packs →
                 </a>
@@ -143,35 +143,38 @@ export function Hero({ onOpenRegistration }: HeroProps) {
           </div>
         </div>
 
-        {/* Phrase d'accroche déplacée en bas du Hero comme demandé */}
-        <div className="relative mt-10 rounded-2xl border border-[#C6A45C]/45 bg-[#fbf8f1] px-6 py-6 text-center shadow-sm sm:px-10 sm:py-8">
-          <p className="mx-auto max-w-4xl font-display text-[clamp(1.2rem,2.45vw,1.85rem)] font-bold leading-[1.35] tracking-tight text-[#0B1F4B]">
+        {/* Phrase d'accroche inspirée du style éditorial Stitch (liseré vertical gauche doré) */}
+        <div className="relative mt-10 rounded-xl border border-[#e2e8f0] border-l-4 border-l-[#2563EB] bg-[#f4f7fb] px-6 py-6 sm:px-9 sm:py-7">
+          <p className="max-w-4xl font-display text-[clamp(1.35rem,2.6vw,2rem)] font-bold leading-[1.28] tracking-[-0.01em] text-[#0B1F4B]">
             Et si tu pouvais{' '}
-            <span className="text-[#b88f38]">créer ton propre SaaS</span>,
+            <span className="text-[#2563EB]">créer ton propre SaaS</span>,
             simplement avec ton téléphone Android, grâce à l&apos;intelligence
             artificielle, même sans savoir{' '}
-            <span className="text-[#b88f38]">programmer</span> et{' '}
-            <span className="text-[#b88f38]">
+            <span className="text-[#2563EB]">programmer</span> et{' '}
+            <span className="text-[#2563EB]">
               sans payer d&apos;abonnements coûteux
             </span>{' '}
             ?
           </p>
         </div>
 
-        {/* Rangée épurée 4 repères avec icônes 3D */}
-        <div className="relative mt-6 grid grid-cols-1 gap-6 border-t border-[#edf0f5] bg-white/95 pt-6 sm:grid-cols-2 lg:grid-cols-4 lg:rounded-2xl lg:border lg:border-[#dfe4ec] lg:px-6 lg:py-5 lg:shadow-sm">
+        {/* Rangée épurée 4 repères avec icônes 3D et bordures fines */}
+        <div className="relative mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {heroContent.highlights.map((item, idx) => (
-            <div key={item.value} className="flex items-start gap-3.5">
+            <div
+              key={item.value}
+              className="flex items-start gap-3.5 rounded-xl border border-[#e2e8f0] bg-white p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#2563EB]/70 hover:shadow-md hover:shadow-[#0B1F4B]/6"
+            >
               <Icon3D
                 name={highlightIcons[idx] ?? 'sparkle'}
                 size="md"
                 tone={idx === 2 ? 'gold' : 'navy'}
               />
               <div className="min-w-0">
-                <p className="font-display text-sm font-extrabold text-[#0B1F4B] sm:text-base">
+                <p className="font-display text-base font-bold leading-snug text-[#0B1F4B]">
                   {item.value}
                 </p>
-                <p className="mt-0.5 text-xs leading-snug text-[#5c6880] sm:text-sm">
+                <p className="mt-0.5 text-xs leading-snug text-[#475569] sm:text-[13px]">
                   {item.detail}
                 </p>
               </div>

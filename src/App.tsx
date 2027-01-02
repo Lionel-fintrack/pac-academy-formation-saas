@@ -37,7 +37,7 @@ function AppShell() {
     <div className="min-h-screen bg-white text-[#0f1b33]">
       <a
         href="#contenu-principal"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#C6A45C] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#0B1F4B]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
       >
         Aller au contenu principal
       </a>

@@ -15,7 +15,7 @@ export function AndroidSection() {
           <div className="grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
             {/* Colonne gauche : promesse Android + 3 piliers + texte intégral */}
             <div className="lg:col-span-7">
-              <p className="font-display text-xs font-semibold tracking-[0.06em] text-[#C6A45C]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#38BDF8]">
                 Accessibilité mobile-first
               </p>
               <h2 className="mt-2 font-display text-[clamp(1.65rem,2.9vw,2.3rem)] font-extrabold leading-tight tracking-tight text-white">
@@ -54,7 +54,7 @@ export function AndroidSection() {
                 <div className="flex items-start gap-3">
                   <Icon3D name="laptop" size="sm" tone="navy" />
                   <div>
-                    <p className="font-display text-sm font-bold text-[#d8ba78]">
+                    <p className="font-display text-sm font-bold text-[#38BDF8]">
                       Bonus natif Android
                     </p>
                     <p className="mt-0.5 text-xs leading-relaxed text-white/75">
@@ -67,7 +67,7 @@ export function AndroidSection() {
 
             {/* Colonne droite : Photo entrepreneur bleu marine + ordinateur (fond blanc encadré proprement) */}
             <div className="flex justify-center lg:col-span-5 lg:justify-end">
-              <div className="w-full max-w-[340px] overflow-hidden rounded-3xl border-2 border-[#C6A45C]/55 bg-white pt-5 shadow-2xl shadow-black/35">
+              <div className="w-full max-w-[340px] overflow-hidden rounded-3xl border-2 border-[#2563EB]/55 bg-white pt-5 shadow-2xl shadow-black/35">
                 <img
                   src={siteConfig.media.blueSuitLaptop}
                   alt="Entrepreneur en costume bleu tenant un ordinateur portable pour la partie bonus Android native"
@@ -85,7 +85,7 @@ export function AndroidSection() {
 
           {/* Texte éditorial intégral dépliable pour conserver 100 % du cahier des charges sans alourdir la section */}
           <details className="group border-t border-white/12 bg-[#081739]">
-            <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-3.5 font-display text-sm font-semibold text-[#d8ba78] transition-colors hover:bg-white/[0.03] sm:px-10 [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-3.5 font-display text-sm font-semibold text-[#38BDF8] transition-colors hover:bg-white/[0.03] sm:px-10 [&::-webkit-details-marker]:hidden">
               <span>Lire tout sur le fonctionnement pratique depuis ton téléphone Android</span>
               <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180" />
             </summary>
@@ -95,7 +95,7 @@ export function AndroidSection() {
                   key={index}
                   className={
                     index === 2 || index === 7
-                      ? 'font-semibold text-[#f4deaa]'
+                      ? 'font-semibold text-[#38BDF8]'
                       : undefined
                   }
                 >

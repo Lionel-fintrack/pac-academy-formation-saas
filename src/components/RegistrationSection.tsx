@@ -32,7 +32,7 @@ export function RegistrationSection({
             <div className="flex items-center gap-3">
               <span
                 aria-hidden="true"
-                className="h-7 w-1.5 rounded-full bg-[#C6A45C]"
+                className="h-7 w-1.5 rounded-full bg-[#2563EB]"
               />
               <h2 className="font-display text-[clamp(1.75rem,3vw,2.25rem)] font-extrabold leading-tight tracking-tight text-[#0B1F4B]">
                 Comment s’inscrire ?
@@ -49,7 +49,7 @@ export function RegistrationSection({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackClick('click_whatsapp_contact')}
-              className="font-bold text-[#0B1F4B] underline decoration-[#C6A45C] underline-offset-4 hover:text-[#a8863d]"
+              className="font-bold text-[#0B1F4B] underline decoration-[#2563EB] underline-offset-4 hover:text-[#2563EB]"
             >
               {siteConfig.whatsapp.contactNumberDisplay}
             </a>
@@ -60,22 +60,22 @@ export function RegistrationSection({
         <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-5 lg:gap-3">
           {registrationSteps.map((step, index) => (
             <li key={step.number} className="relative flex flex-col">
-              <div className="flex h-full flex-col rounded-2xl border border-[#dfe4ec] bg-white p-5 transition-colors hover:border-[#C6A45C]/70">
+              <div className="flex h-full flex-col rounded-xl border border-[#e2e8f0] bg-[#f4f7fb] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#2563EB]/70 hover:bg-white hover:shadow-md hover:shadow-[#0B1F4B]/6">
                 <div className="flex items-center justify-between gap-2">
                   <Icon3D
                     name={stepIcons[index] ?? 'check'}
                     size="md"
                     tone={index === 4 ? 'gold' : 'navy'}
                   />
-                  <span className="font-display text-xs font-extrabold text-[#a8863d] tabular-figures">
+                  <span className="font-mono text-xs font-semibold text-[#2563EB] tabular-figures">
                     Étape {step.number}
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-display text-sm font-bold leading-snug text-[#0B1F4B] sm:text-[15px]">
+                <h3 className="mt-4 font-display text-base font-bold leading-snug text-[#0B1F4B]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#5c6880] sm:text-sm">
+                <p className="mt-2 text-xs leading-relaxed text-[#475569] sm:text-sm">
                   {step.description}
                 </p>
               </div>
@@ -83,7 +83,7 @@ export function RegistrationSection({
               {index < registrationSteps.length - 1 && (
                 <ChevronRight
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-3 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 text-[#C6A45C] lg:block"
+                  className="pointer-events-none absolute -right-3 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 text-[#2563EB] lg:block"
                 />
               )}
             </li>
@@ -91,7 +91,7 @@ export function RegistrationSection({
         </ol>
 
         {/* Rappel de paiement Chariow + confirmation WhatsApp */}
-        <div className="mt-8 rounded-2xl border border-[#C6A45C]/55 bg-[#fbf8f1] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-6">
+        <div className="mt-8 rounded-2xl border border-[#2563EB]/55 bg-[#EEF4FF] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-6">
           <div className="flex items-start gap-3.5">
             <Icon3D name="card" size="sm" tone="gold" className="mt-0.5" />
             <div className="text-sm leading-relaxed text-[#3b4760]">
@@ -105,7 +105,7 @@ export function RegistrationSection({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackClick('click_whatsapp_contact')}
-                  className="whitespace-nowrap font-bold text-[#0B1F4B] underline decoration-[#C6A45C] underline-offset-4 hover:text-[#a8863d]"
+                  className="whitespace-nowrap font-bold text-[#0B1F4B] underline decoration-[#2563EB] underline-offset-4 hover:text-[#2563EB]"
                 >
                   {siteConfig.whatsapp.contactNumberDisplay}
                 </a>
@@ -127,7 +127,7 @@ export function RegistrationSection({
         </div>
 
         {/* Bandeau de passage à l'action sobre et direct */}
-        <div className="mt-5 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#C6A45C]/50 bg-[#0B1F4B] p-6 text-white sm:flex-row sm:items-center sm:px-8">
+        <div className="mt-5 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#2563EB]/50 bg-[#0B1F4B] p-6 text-white sm:flex-row sm:items-center sm:px-8">
           <div className="flex items-center gap-4">
             <Icon3D name="whatsapp" size="md" tone="light" />
             <div>
@@ -143,7 +143,7 @@ export function RegistrationSection({
           <button
             type="button"
             onClick={onOpenRegistration}
-            className="inline-flex min-h-[50px] w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#C6A45C] px-7 py-3 text-sm font-extrabold text-[#0B1F4B] shadow-md shadow-black/20 transition-colors hover:bg-[#d8ba78] sm:w-auto"
+            className="inline-flex min-h-[50px] w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#2563EB] px-7 py-3 text-sm font-extrabold text-white shadow-md shadow-black/20 transition-colors hover:bg-[#1D4ED8] sm:w-auto"
           >
             <span>REJOINDRE LE GROUPE WHATSAPP</span>
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />

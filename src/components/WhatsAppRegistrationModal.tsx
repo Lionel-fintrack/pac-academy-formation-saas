@@ -162,7 +162,7 @@ export function WhatsAppRegistrationModal({
       onClick={onClose}
     >
       <div
-        className="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#C6A45C]/50 bg-white shadow-2xl"
+        className="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#2563EB]/50 bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* En-tête bleu marine */}
@@ -174,7 +174,7 @@ export function WhatsAppRegistrationModal({
               tone={submittedData ? 'gold' : 'light'}
             />
             <div>
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.06em] text-[#C6A45C]">
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.06em] text-[#38BDF8]">
                 {submittedData
                   ? 'Accès au groupe débloqué'
                   : 'Pré-inscription rapide'}
@@ -226,7 +226,7 @@ export function WhatsAppRegistrationModal({
                   htmlFor="reg-fullname"
                   className="block font-display text-xs font-bold text-[#0B1F4B]"
                 >
-                  Nom complet <span className="text-[#a8863d]">*</span>
+                  Nom complet <span className="text-[#2563EB]">*</span>
                 </label>
                 <input
                   id="reg-fullname"
@@ -236,7 +236,7 @@ export function WhatsAppRegistrationModal({
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Ex. Jean Kouassi"
                   autoComplete="name"
-                  className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#C6A45C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C6A45C]/30"
+                  className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30"
                 />
               </div>
 
@@ -245,7 +245,7 @@ export function WhatsAppRegistrationModal({
                   htmlFor="reg-whatsapp"
                   className="block font-display text-xs font-bold text-[#0B1F4B]"
                 >
-                  Numéro WhatsApp <span className="text-[#a8863d]">*</span>
+                  Numéro WhatsApp <span className="text-[#2563EB]">*</span>
                 </label>
                 <input
                   id="reg-whatsapp"
@@ -255,7 +255,7 @@ export function WhatsAppRegistrationModal({
                   onChange={(e) => setWhatsappNumber(e.target.value)}
                   placeholder="Ex. +237 6XX XXX XXX"
                   autoComplete="tel"
-                  className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#C6A45C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C6A45C]/30"
+                  className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30"
                 />
               </div>
             </div>
@@ -275,7 +275,7 @@ export function WhatsAppRegistrationModal({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Ex. nom@exemple.com"
                 autoComplete="email"
-                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#C6A45C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C6A45C]/30"
+                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30"
               />
             </div>
 
@@ -290,7 +290,7 @@ export function WhatsAppRegistrationModal({
                 id="reg-formula"
                 value={formulaInterest}
                 onChange={(e) => setFormulaInterest(e.target.value)}
-                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0B1F4B] focus:border-[#C6A45C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C6A45C]/30"
+                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0B1F4B] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30"
               >
                 {FORMULA_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -311,7 +311,7 @@ export function WhatsAppRegistrationModal({
                 id="reg-hardware"
                 value={hardware}
                 onChange={(e) => setHardware(e.target.value)}
-                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0B1F4B] focus:border-[#C6A45C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C6A45C]/30"
+                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0B1F4B] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30"
               >
                 <option value="Téléphone Android uniquement">
                   Téléphone Android uniquement
@@ -339,13 +339,13 @@ export function WhatsAppRegistrationModal({
                 value={projectIdea}
                 onChange={(e) => setProjectIdea(e.target.value)}
                 placeholder="Ex. Gestion de boutique, prise de rendez-vous, facturation..."
-                className="mt-1.5 w-full resize-none rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#C6A45C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C6A45C]/30"
+                className="mt-1.5 w-full resize-none rounded-xl border border-[#dfe4ec] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0B1F4B] placeholder:text-[#8a94a8] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30"
               />
             </div>
 
             <button
               type="submit"
-              className="mt-2 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-[#C6A45C] px-6 py-3 text-sm font-extrabold text-[#0B1F4B] shadow-md shadow-[#C6A45C]/30 transition-colors hover:bg-[#d8ba78]"
+              className="mt-2 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-extrabold text-white shadow-md shadow-[#2563EB]/30 transition-colors hover:bg-[#1D4ED8]"
             >
               <span>Valider et accéder au groupe WhatsApp</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
@@ -358,7 +358,7 @@ export function WhatsAppRegistrationModal({
         ) : (
           /* Étape 2 : Confirmation + Accès direct au groupe WhatsApp */
           <div className="space-y-5 p-6">
-            <div className="rounded-2xl border border-[#C6A45C]/45 bg-[#fbf8f1] p-4 text-sm text-[#0B1F4B]">
+            <div className="rounded-2xl border border-[#2563EB]/45 bg-[#EEF4FF] p-4 text-sm text-[#0B1F4B]">
               <p className="font-display font-bold">
                 Merci {submittedData.fullName} !
               </p>
@@ -402,7 +402,7 @@ export function WhatsAppRegistrationModal({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackClick('click_whatsapp_group')}
-                className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-[#C6A45C] px-6 py-3 text-sm font-extrabold text-[#0B1F4B] shadow-md shadow-[#C6A45C]/30 transition-colors hover:bg-[#d8ba78]"
+                className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-extrabold text-white shadow-md shadow-[#2563EB]/30 transition-colors hover:bg-[#1D4ED8]"
               >
                 <Icon3D name="whatsapp" size="xs" tone="light" />
                 <span>Rejoindre le groupe WhatsApp maintenant</span>

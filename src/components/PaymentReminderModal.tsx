@@ -64,7 +64,7 @@ export function PaymentReminderModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-[#C6A45C]/50 bg-white shadow-2xl"
+        className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-[#2563EB]/50 bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* En-tête bleu marine sobre */}
@@ -72,7 +72,7 @@ export function PaymentReminderModal({
           <div className="flex items-center gap-3.5">
             <Icon3D name="card" size="md" tone="gold" />
             <div>
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.06em] text-[#C6A45C]">
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.06em] text-[#38BDF8]">
                 Paiement sécurisé via Chariow
               </p>
               <h3
@@ -95,7 +95,7 @@ export function PaymentReminderModal({
 
         {/* Contenu : montant exact à renseigner + 2 étapes obligatoires */}
         <div className="space-y-5 p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#C6A45C]/45 bg-[#fbf8f1] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#2563EB]/45 bg-[#EEF4FF] p-4">
             <div>
               <p className="text-xs font-semibold text-[#5c6880]">
                 {offer.showPromoFirst
@@ -134,7 +134,7 @@ export function PaymentReminderModal({
 
           <ol className="space-y-3 text-sm leading-relaxed text-[#3b4760]">
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B1F4B] font-display text-xs font-extrabold text-[#C6A45C] tabular-figures">
+              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B1F4B] font-display text-xs font-extrabold text-[#38BDF8] tabular-figures">
                 1
               </span>
               <span>
@@ -146,7 +146,7 @@ export function PaymentReminderModal({
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C6A45C] font-display text-xs font-extrabold text-[#0B1F4B] tabular-figures">
+              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB] font-display text-xs font-extrabold text-white tabular-figures">
                 2
               </span>
               <span>
@@ -169,7 +169,7 @@ export function PaymentReminderModal({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackClick('click_chariow_checkout')}
-              className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#C6A45C] px-6 py-3 text-sm font-extrabold text-[#0B1F4B] shadow-md shadow-[#C6A45C]/30 transition-colors hover:bg-[#d8ba78]"
+              className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-extrabold text-white shadow-md shadow-[#2563EB]/30 transition-colors hover:bg-[#1D4ED8]"
             >
               <span>Continuer vers Chariow</span>
               <ArrowRight className="h-4 w-4 shrink-0" />

@@ -27,7 +27,7 @@ export function BrandLogo({ variant = 'light', size = 'sm' }: BrandLogoProps) {
     return (
       <span
         className={`inline-flex ${dimension} shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#040B1F] ring-1 ${
-          variant === 'dark' ? 'ring-[#C6A45C]/60' : 'ring-[#0B1F4B]/20'
+          variant === 'dark' ? 'ring-[#38BDF8]/65' : 'ring-[#0B1F4B]/20'
         }`}
       >
         <img
@@ -41,9 +41,9 @@ export function BrandLogo({ variant = 'light', size = 'sm' }: BrandLogoProps) {
     );
   }
 
-  const bg = variant === 'dark' ? '#C6A45C' : '#0B1F4B';
-  const fg = variant === 'dark' ? '#0B1F4B' : '#FFFFFF';
-  const accent = variant === 'dark' ? '#0B1F4B' : '#C6A45C';
+  const bg = variant === 'dark' ? '#2563EB' : '#0B1F4B';
+  const fg = '#FFFFFF';
+  const accent = variant === 'dark' ? '#38BDF8' : '#2563EB';
 
   return (
     <svg

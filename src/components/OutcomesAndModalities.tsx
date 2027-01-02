@@ -23,12 +23,12 @@ export function OutcomesAndModalities() {
       {/* G. Ce que le participant pourra réaliser */}
       <section
         id="realisations"
-        className="border-t border-[#dfe4ec] bg-[#f5f7fa] py-16 sm:py-20 lg:py-24"
+        className="border-t border-[#e2e8f0] bg-[#f4f7fb] py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <p className="font-display text-xs font-semibold tracking-[0.06em] text-[#a8863d]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2563EB]">
                 Applications concrètes
               </p>
               <h2 className="mt-3 font-display text-[clamp(1.75rem,3vw,2.35rem)] font-bold leading-tight tracking-tight text-[#0B1F4B]">
@@ -62,7 +62,7 @@ export function OutcomesAndModalities() {
                   return (
                     <article
                       key={example.title}
-                      className={`rounded-2xl border border-[#dfe4ec] bg-white p-5 transition-colors hover:border-[#C6A45C]/70 ${
+                      className={`rounded-xl border border-[#e2e8f0] bg-white p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#2563EB]/70 hover:shadow-md hover:shadow-[#0B1F4B]/6 ${
                         isLast ? 'sm:col-span-2 sm:flex sm:items-center sm:gap-5' : ''
                       }`}
                     >
@@ -95,7 +95,7 @@ export function OutcomesAndModalities() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="font-display text-xs font-semibold tracking-[0.06em] text-[#C6A45C]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#38BDF8]">
               Organisation pratique
             </p>
             <h2 className="mt-3 font-display text-[clamp(1.75rem,3vw,2.35rem)] font-bold leading-tight tracking-tight text-white">

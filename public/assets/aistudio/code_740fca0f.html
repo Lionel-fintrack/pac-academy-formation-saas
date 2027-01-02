@@ -1,0 +1,1270 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT ACHIEVEMENT CONSULTING ACADEMY — Créer et commercialiser son propre SaaS avec l&#39;IA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B1F4B',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#071433',
+        'on-primary-deep': '#FFFFFF',
+        'primary-container': '#DAE2FF',
+        'on-primary-container': '#031945',
+        'accent': '#2563EB',
+        'on-accent': '#FFFFFF',
+        'accent-hover': '#1D4ED8',
+        'on-accent-hover': '#FFFFFF',
+        'accent-soft': '#EEF4FF',
+        'on-accent-soft': '#0B1F4B',
+        'sky': '#38BDF8',
+        'on-sky': '#071433',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F4B',
+        'surface-alt': '#F4F7FB',
+        'on-surface-alt': '#0B1F4B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B1F4B',
+        'on-surface-muted': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'success': '#16A34A',
+        'on-success': '#272727',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface pb-24 text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent md:pb-0">
+
+  <!-- HEADER / NAVIGATION -->
+  <header class="sticky top-0 z-40 border-b border-outline-subtle bg-surface">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6 lg:px-8">
+      <a href="#accueil" class="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        <!-- Logo vectoriel PROJECT ACHIEVEMENT CONSULTING ACADEMY (bleu nuit & bleu vif) -->
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary text-on-primary shadow-sm" aria-hidden="true">
+          <svg viewBox="0 0 36 36" class="h-6 w-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 26L14 10L20 20L24 14L30 26H6Z" stroke="#38BDF8" stroke-width="2.4" stroke-linejoin="round"></path>
+            <circle cx="24" cy="9" r="2.5" fill="#2563EB"></circle>
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <span data-design-text-token="label-lg" class="block font-headline text-label-lg tracking-tight text-primary">
+            PROJECT ACHIEVEMENT CONSULTING ACADEMY
+          </span>
+          <span data-design-text-token="label-sm" class="hidden text-label-sm text-on-surface-muted sm:block">
+            Une initiative de Project Achievement Consulting
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigation principale" class="hidden items-center gap-6 lg:flex">
+        <a href="#programme" class="font-label text-label-lg text-on-surface-muted transition-colors duration-state-change hover:text-primary">Programme</a>
+        <a href="#methode" class="font-label text-label-lg text-on-surface-muted transition-colors duration-state-change hover:text-primary">Méthode</a>
+        <a href="#outils" class="font-label text-label-lg text-on-surface-muted transition-colors duration-state-change hover:text-primary">Outils</a>
+        <a href="#tarifs" class="font-label text-label-lg text-on-surface-muted transition-colors duration-state-change hover:text-primary">Tarifs</a>
+        <a href="#faq" class="font-label text-label-lg text-on-surface-muted transition-colors duration-state-change hover:text-primary">FAQ</a>
+      </nav>
+
+      <div class="hidden items-center gap-3 sm:flex">
+        <a href="#tarifs" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex min-h-[44px] shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-full bg-accent px-5 py-2 text-on-accent font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <span data-design-text-token="label-lg">Découvrir les formules</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. HERO SECTION -->
+    <section id="accueil" class="border-b border-outline-subtle bg-surface py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+
+          <!-- Colonne gauche : Identité, Titre, Accroche, Promesse, CTA -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-on-accent-soft">
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Formation pratique" class="inline-block h-2.5 w-2.5 rounded-full bg-accent"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">
+                PROJECT ACHIEVEMENT CONSULTING ACADEMY · FORMATION PRATIQUE
+              </span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="mt-5 font-headline text-display-lg-mobile sm:text-display-lg text-primary text-balance">
+              CRÉER ET COMMERCIALISER SON PROPRE SAAS AVEC L&#39;INTELLIGENCE ARTIFICIELLE
+            </h1>
+
+            <p data-design-text-token="title-lg" class="mt-5 border-l-4 border-accent pl-4 font-title text-title-lg text-primary text-pretty">
+              « Et si tu pouvais créer ton propre SaaS avec ton téléphone Android, grâce à l&#39;intelligence artificielle, même sans savoir programmer ? »
+            </p>
+
+            <p data-design-text-token="body-lg" class="mt-4 max-w-prose text-body-lg text-on-surface-muted text-pretty">
+              Apprends à transformer une idée en un véritable SaaS fonctionnel, à le mettre en ligne et à commencer à le commercialiser.
+            </p>
+
+            <!-- 3 mentions clés -->
+            <div class="mt-6 flex flex-wrap gap-2.5">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-outline bg-surface-alt px-3.5 py-1.5 font-label text-label-sm text-primary">
+                <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">view_module</span>
+                <span data-design-text-token="label-sm">10 MODULES PRATIQUES</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-outline bg-surface-alt px-3.5 py-1.5 font-label text-label-sm text-primary">
+                <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">school</span>
+                <span data-design-text-token="label-sm">ACCESSIBLE AUX DÉBUTANTS</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-outline bg-surface-alt px-3.5 py-1.5 font-label text-label-sm text-primary">
+                <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">smartphone</span>
+                <span data-design-text-token="label-sm">TÉLÉPHONE ANDROID SUFFISANT</span>
+              </span>
+            </div>
+
+            <!-- CTA principal & secondaire -->
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a href="#tarifs" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-on-accent font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-7">
+                <span data-design-text-token="label-lg">DÉCOUVRIR LES FORMULES</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="https://wa.me/237686939143" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-outline bg-surface px-4 py-3 text-primary font-label text-label-lg transition-colors duration-state-change hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-7">
+                <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">REJOINDRE LE GROUPE WHATSAPP</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Colonne droite : Illustration professionnelle d'un projet SaaS -->
+          <div class="lg:col-span-5">
+            <figure class="overflow-hidden rounded-xl border border-outline-subtle bg-surface-alt p-3 shadow-sm">
+              <img src="images/image_1.png" alt="Interface d&#39;un projet SaaS développé avec l&#39;intelligence artificielle sur smartphone Android et ordinateur" class="aspect-[4/3] w-full rounded-lg object-cover">
+              <figcaption class="mt-3 flex items-center justify-between gap-3 px-2 pb-1">
+                <span data-design-text-token="body-sm" class="text-body-sm text-primary">
+                  De l&#39;idée au SaaS en ligne et commercialisable
+                </span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">
+                  Dès 25 000 FCFA
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. POURQUOI APPRENDRE À CRÉER SON SAAS AVEC L'IA ? & 3. CE QUE TU POURRAS RÉALISER -->
+    <section id="pourquoi" class="border-b border-outline-subtle bg-surface-alt py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <!-- Pourquoi -->
+          <div class="lg:col-span-6">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-accent">
+              Opportunité &amp; autonomie
+            </span>
+            <h2 data-design-text-token="headline-lg" class="mt-2 font-headline text-headline-lg-mobile sm:text-headline-lg text-primary text-balance">
+              Pourquoi apprendre à créer son SaaS avec l&#39;IA ?
+            </h2>
+            <div class="mt-5 space-y-4 text-body-md text-on-surface-muted text-pretty">
+              <p data-design-text-token="body-md">
+                Aujourd&#39;hui, plus besoin de contacter un développeur ou un professionnel pour pouvoir développer sa propre application web. Grâce à l&#39;intelligence artificielle, tu peux désormais créer ton propre logiciel, même sans savoir programmer.
+              </p>
+              <p data-design-text-token="body-md">
+                Que tu aies une idée de logiciel de gestion, une plateforme de service, une application pour ton entreprise ou un projet SaaS destiné à plusieurs clients, tu apprends à le concrétiser toi-même, de l&#39;idée jusqu&#39;à la mise en ligne.
+              </p>
+            </div>
+            <p data-design-text-token="body-sm" class="mt-6 border-t border-outline-subtle pt-4 text-body-sm text-on-surface-muted">
+              Les projets présentés sont des exemples d&#39;applications envisageables. Cette formation transmet une méthode et des compétences pratiques, sans garantie de revenus ni de résultats financiers.
+            </p>
+          </div>
+
+          <!-- Ce que le participant sera capable de réaliser -->
+          <div class="lg:col-span-6">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">
+              Ce que tu seras capable de réaliser
+            </h3>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              Transforme tes idées en produits numériques fonctionnels prêts à être proposés par abonnement :
+            </p>
+
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col rounded-lg border border-outline-subtle bg-surface p-5">
+                <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">dashboard</span>
+                <h4 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">Logiciel de gestion</h4>
+                <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Suivi interne, dossiers, plannings ou tâches d&#39;équipe.</p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col rounded-lg border border-outline-subtle bg-surface p-5">
+                <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">event_available</span>
+                <h4 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">Plateforme de réservation</h4>
+                <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Prise de rendez-vous en ligne et gestion des créneaux.</p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col rounded-lg border border-outline-subtle bg-surface p-5">
+                <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">receipt_long</span>
+                <h4 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">Outil de facturation</h4>
+                <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Devis, factures clients et suivi des règlements.</p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col rounded-lg border border-outline-subtle bg-surface p-5">
+                <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">storefront</span>
+                <h4 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">Gestion commerciale &amp; SaaS</h4>
+                <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Catalogue, stocks, commandes et abonnements multi-entreprises.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRÉSENTATION DES DIX MODULES -->
+    <section id="programme" class="border-b border-outline-subtle bg-surface py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-accent">
+              Programme structuré · 10 modules
+            </span>
+            <h2 data-design-text-token="headline-lg" class="mt-2 font-headline text-headline-lg-mobile sm:text-headline-lg text-primary text-balance">
+              Un parcours pédagogique complet, étape par étape
+            </h2>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              De la validation de ton idée jusqu&#39;à l&#39;acquisition de tes premiers clients, chaque module aboutit à une avancée concrète sur ton projet.
+            </p>
+          </div>
+
+          <!-- Filtres par phase -->
+          <div role="tablist" aria-label="Filtrer les modules" class="flex flex-wrap gap-2 rounded-full border border-outline-subtle bg-surface-alt p-1.5">
+            <button type="button" data-phase="all" class="phase-tab rounded-full bg-primary px-4 py-2 font-label text-label-sm text-on-primary transition-colors duration-state-change">
+              Tous (10)
+            </button>
+            <button type="button" data-phase="concevoir" class="phase-tab rounded-full px-4 py-2 font-label text-label-sm text-on-surface-muted transition-colors duration-state-change hover:text-primary">
+              Concevoir (1–3)
+            </button>
+            <button type="button" data-phase="developper" class="phase-tab rounded-full px-4 py-2 font-label text-label-sm text-on-surface-muted transition-colors duration-state-change hover:text-primary">
+              Développer (4–7)
+            </button>
+            <button type="button" data-phase="lancer" class="phase-tab rounded-full px-4 py-2 font-label text-label-sm text-on-surface-muted transition-colors duration-state-change hover:text-primary">
+              Lancer (8–10)
+            </button>
+          </div>
+        </div>
+
+        <!-- Grille des 10 modules -->
+        <div id="modules-grid" class="mt-10 grid gap-5 md:grid-cols-2">
+          <!-- Module 1 -->
+          <article data-module-phase="concevoir" data-component-id="card-module" data-component-type="card" data-component-variant="elevated" class="module-card flex flex-col rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent font-mono text-label-sm text-on-accent tabular-nums">01</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Conception</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="mt-4 font-title text-title-lg text-primary">Trouver et valider une idée de SaaS</h3>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              Comprendre le fonctionnement d&#39;un SaaS, identifier des problèmes réels, trouver des idées de logiciels utiles et évaluer le potentiel commercial auprès des utilisateurs cibles.
+            </p>
+          </article>
+
+          <!-- Module 2 -->
+          <article data-module-phase="concevoir" data-component-id="card-module" data-component-type="card" data-component-variant="elevated" class="module-card flex flex-col rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent font-mono text-label-sm text-on-accent tabular-nums">02</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Conception</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="mt-4 font-title text-title-lg text-primary">Préparer son projet avec l&#39;intelligence artificielle</h3>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              Structurer l&#39;idée, définir les objectifs, identifier les fonctionnalités essentielles, préparer le cahier des charges avec l&#39;IA et organiser les étapes de développement.
+            </p>
+          </article>
+
+          <!-- Module 3 -->
+          <article data-module-phase="concevoir" data-component-id="card-module" data-component-type="card" data-component-variant="elevated" class="module-card flex flex-col rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent font-mono text-label-sm text-on-accent tabular-nums">03</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Conception</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="mt-4 font-title text-title-lg text-primary">Concevoir et designer son application avec l&#39;IA</h3>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              Définir l&#39;identité visuelle, concevoir les interfaces, pages et espaces utilisateurs avec ChatGPT, Claude AI ou Google Stitch (facultatif) pour une expérience fluide.
+            </p>
+          </article>
+
+          <!-- Module 4 -->
+          <article data-module-phase="developper" data-component-id="card-module" data-component-type="card" data-component-variant="elevated" class="module-card flex flex-col rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent font-mono text-label-sm text-on-accent tabular-nums">04</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Développement</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="mt-4 font-title text-title-lg text-primary">Développer son SaaS avec l&#39;IA</h3>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              Utiliser l&#39;IA (notamment Google AI Studio) pour générer et comprendre le code, développer les pages et fonctionnalités, corriger les erreurs et faire évoluer le projet.
+            </p>
+          </article>
+
+          <!-- Module 5 -->
+          <article data-module-phase="developper" data-component-id="card-module" data-component-type="card" data-component-variant="elevated" class="module-card flex flex-col rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent font-mono text-label-sm text-on-accent tabular-nums">05</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Développement</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="mt-4 font-title text-title-lg text-primary">Créer et connecter sa base de données</h3>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              Créer et organiser les tables avec Supabase (référence pratique), connecter l&#39;application, gérer les données, l&#39;authentification des utilisateurs et les bases de la sécurité.
+            </p>
+          </article>
+
+          <!-- Module 6 -->
+          <article data-module-phase="developper" data-component-id="card-module" data-component-type="card" data-component-variant="elevated" class="module-card flex flex-col rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent font-mono text-label-sm text-on-accent tabular-nums">06</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Développement</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="mt-4 font-title text-title-lg text-primary">Ajouter les fonctionnalités et tester son application</h3>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              Mettre en place les comptes utilisateurs, rôles et permissions, connecter les composants, tester sur téléphone et ordinateur et corriger les anomalies.
+            </p>
+          </article>
+
+          <!-- Module 7 -->
+          <article data-module-phase="developper" data-component-id="card-module" data-component-type="card" data-component-variant="elevated" class="module-card flex flex-col rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent font-mono text-label-sm text-on-accent tabular-nums">07</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Développement</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="mt-4 font-title text-title-lg text-primary">Déployer son application web</h3>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              Préparer la mise en production, déployer avec Vercel, Netlify ou GitHub Pages, configurer les variables d&#39;environnement, un nom de domaine et vérifier le fonctionnement en ligne.
+            </p>
+          </article>
+
+          <!-- Module 8 -->
+          <article data-module-phase="lancer" data-component-id="card-module" data-component-type="card" data-component-variant="elevated" class="module-card flex flex-col rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent font-mono text-label-sm text-on-accent tabular-nums">08</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Commercialisation</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="mt-4 font-title text-title-lg text-primary">Transformer son SaaS en activité commerciale</h3>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              Définir le modèle économique, structurer les offres et abonnements, gérer les accès, intégrer les paiements (Chariow, Fapshi, Stripe selon éligibilité) et maîtriser la rentabilité.
+            </p>
+          </article>
+
+          <!-- Module 9 -->
+          <article data-module-phase="lancer" data-component-id="card-module" data-component-type="card" data-component-variant="elevated" class="module-card flex flex-col rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent font-mono text-label-sm text-on-accent tabular-nums">09</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Commercialisation</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="mt-4 font-title text-title-lg text-primary">Commercialiser son SaaS et trouver ses premiers clients</h3>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              Définir sa cible et son argumentaire, créer une page de vente efficace, utiliser les réseaux sociaux et le contenu assisté par IA pour attirer, convertir et fidéliser.
+            </p>
+          </article>
+
+          <!-- Module 10 -->
+          <article data-module-phase="lancer" data-component-id="card-module" data-component-type="card" data-component-variant="elevated" class="module-card flex flex-col rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent font-mono text-label-sm text-on-accent tabular-nums">10</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Évolution</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="mt-4 font-title text-title-lg text-primary">Améliorer, maintenir et faire évoluer son SaaS</h3>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              Recueillir les retours utilisateurs, corriger les bugs, ajouter de nouvelles fonctionnalités sans perdre de données, contrôler les coûts et préparer la croissance.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MÉTHODE PÉDAGOGIQUE -->
+    <section id="methode" class="border-b border-outline-subtle bg-surface-alt py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-accent">
+            Approche 100 % pratique
+          </span>
+          <h2 data-design-text-token="headline-lg" class="mt-2 font-headline text-headline-lg-mobile sm:text-headline-lg text-primary text-balance">
+            Une méthode concrète : tu travailles sur ton propre projet SaaS
+          </h2>
+          <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+            Chaque séance suit une progression claire pour passer immédiatement de l&#39;explication à la réalisation réelle.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-lg border border-outline-subtle bg-surface p-6">
+            <span class="font-mono text-mono-md text-accent tabular-nums">01</span>
+            <h3 data-design-text-token="title-lg" class="mt-2 font-title text-title-lg text-primary">Explication des notions</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Présentation simple et sans jargon technique de chaque étape clé.</p>
+          </div>
+          <div class="rounded-lg border border-outline-subtle bg-surface p-6">
+            <span class="font-mono text-mono-md text-accent tabular-nums">02</span>
+            <h3 data-design-text-token="title-lg" class="mt-2 font-title text-title-lg text-primary">Démonstration pratique</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Le formateur montre chaque manipulation en direct devant les participants.</p>
+          </div>
+          <div class="rounded-lg border border-outline-subtle bg-surface p-6">
+            <span class="font-mono text-mono-md text-accent tabular-nums">03</span>
+            <h3 data-design-text-token="title-lg" class="mt-2 font-title text-title-lg text-primary">Mise en application</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Tu appliques immédiatement les étapes en temps réel.</p>
+          </div>
+          <div class="rounded-lg border border-outline-subtle bg-surface p-6">
+            <span class="font-mono text-mono-md text-accent tabular-nums">04</span>
+            <h3 data-design-text-token="title-lg" class="mt-2 font-title text-title-lg text-primary">Exercices sur ton propre projet</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Tu construis ta propre idée de SaaS, pas un simple exercice générique.</p>
+          </div>
+          <div class="rounded-lg border border-outline-subtle bg-surface p-6">
+            <span class="font-mono text-mono-md text-accent tabular-nums">05</span>
+            <h3 data-design-text-token="title-lg" class="mt-2 font-title text-title-lg text-primary">Vérification et correction</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Contrôle des avancées, déblocage des erreurs et ajustements techniques.</p>
+          </div>
+          <div class="rounded-lg border border-outline-subtle bg-surface p-6">
+            <span class="font-mono text-mono-md text-accent tabular-nums">06</span>
+            <h3 data-design-text-token="title-lg" class="mt-2 font-title text-title-lg text-primary">Accompagnement et conseils</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Suivi collectif après la session pour finaliser le déploiement et le lancement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRÉSENTATION DES OUTILS -->
+    <section id="outils" class="border-b border-outline-subtle bg-surface py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-accent">
+              Écosystème technologique accessible
+            </span>
+            <h2 data-design-text-token="headline-lg" class="mt-2 font-headline text-headline-lg-mobile sm:text-headline-lg text-primary text-balance">
+              Les outils utilisés au service de ton projet
+            </h2>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              Nous privilégions les solutions accessibles et leurs versions gratuites lorsque cela est possible. Aucun outil payant n&#39;est imposé par défaut.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="rounded-lg border border-outline-subtle bg-surface-alt p-5">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">psychology</span>
+            <h3 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">ChatGPT</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Réflexion, structuration de l&#39;idée, cahier des charges et assistance continue.</p>
+          </article>
+
+          <article class="rounded-lg border border-outline-subtle bg-surface-alt p-5">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">smart_toy</span>
+            <h3 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">Claude AI</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Analyse logique, rédaction structurée et accompagnement du développement.</p>
+          </article>
+
+          <article class="rounded-lg border border-outline-subtle bg-surface-alt p-5">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">code</span>
+            <h3 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">Google AI Studio</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Développement assisté par intelligence artificielle, génération et correction de code.</p>
+          </article>
+
+          <article class="rounded-lg border border-outline-subtle bg-surface-alt p-5">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">database</span>
+            <h3 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">Supabase</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Base de données, comptes utilisateurs, authentification et gestion des accès.</p>
+          </article>
+
+          <article class="rounded-lg border border-outline-subtle bg-surface-alt p-5">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">folder_zip</span>
+            <h3 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">GitHub</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Sauvegarde sécurisée et gestion des versions du code de ton SaaS.</p>
+          </article>
+
+          <article class="rounded-lg border border-outline-subtle bg-surface-alt p-5">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">palette</span>
+            <h3 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">Google Stitch</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Conception visuelle et maquettes d&#39;interfaces assistées par IA (facultatif).</p>
+          </article>
+
+          <article class="rounded-lg border border-outline-subtle bg-surface-alt p-5">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">cloud_upload</span>
+            <h3 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">Vercel et Netlify</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Hébergement rapide et déploiement de ton application web sur Internet.</p>
+          </article>
+
+          <article class="rounded-lg border border-accent bg-accent-soft p-5">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">android</span>
+            <h3 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">Capacitor &amp; Android Studio</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Bonus de transformation de ton SaaS en application Android native (sur ordinateur).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ACCESSIBILITÉ AVEC UN TÉLÉPHONE ANDROID -->
+    <section id="android" class="border-b border-outline-subtle bg-primary py-16 text-on-primary sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-7">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-sky">
+              Accessibilité mobile-first
+            </span>
+            <h2 data-design-text-token="headline-lg" class="mt-2 font-headline text-headline-lg-mobile sm:text-headline-lg text-on-primary text-balance">
+              TU PEUX COMMENCER AVEC TON TÉLÉPHONE ANDROID.
+            </h2>
+            <p data-design-text-token="body-lg" class="mt-4 text-body-lg text-primary-container text-pretty">
+              Ici, pas question de passer des heures sur de la théorie abstraite. Tu apprends en faisant, directement avec ton téléphone comme atelier de création.
+            </p>
+
+            <div class="mt-8 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-lg border border-accent bg-primary-deep p-5">
+                <div class="flex items-center gap-2.5 text-sky">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smartphone</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">Formation principale sur Android</h3>
+                </div>
+                <p data-design-text-token="body-sm" class="mt-2 text-body-sm text-primary-container">
+                  Les 10 modules principaux peuvent être suivis intégralement depuis un téléphone Android. Aucun prérequis en programmation et aucun ordinateur obligatoire au départ.
+                </p>
+              </div>
+
+              <div class="rounded-lg border border-outline-subtle bg-primary-deep p-5">
+                <div class="flex items-center gap-2.5 text-sky">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">laptop_mac</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">Bonus Android natif sur ordinateur</h3>
+                </div>
+                <p data-design-text-token="body-sm" class="mt-2 text-body-sm text-primary-container">
+                  Un ordinateur est nécessaire uniquement pour l&#39;option bonus de transformation du SaaS en application Android native avec Capacitor et Android Studio.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <figure class="overflow-hidden rounded-xl border border-accent bg-primary-deep p-3">
+              <img src="images/image_2.png" alt="Création et pilotage d&#39;un projet SaaS directement depuis un téléphone Android" class="aspect-[4/3] w-full rounded-lg object-cover">
+              <figcaption class="mt-3 px-2 pb-1 text-center font-label text-label-sm text-sky">
+                Téléphone Android suffisant pour les 10 modules principaux
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MODALITÉS DE FORMATION -->
+    <section id="modalites" class="border-b border-outline-subtle bg-surface-alt py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-accent">
+            Organisation pratique
+          </span>
+          <h2 data-design-text-token="headline-lg" class="mt-2 font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">
+            Modalités de la formation
+          </h2>
+          <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+            Il s&#39;agit d&#39;une formation en direct et pratique, et non d&#39;une simple bibliothèque de vidéos préenregistrées.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-lg border border-outline-subtle bg-surface p-6">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">videocam</span>
+            <h3 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">En direct</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">En visioconférence ou en présentiel selon la formule choisie.</p>
+          </div>
+          <div class="rounded-lg border border-outline-subtle bg-surface p-6">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">build</span>
+            <h3 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">Projet personnel</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Tu avances directement sur ton propre SaaS pendant les séances.</p>
+          </div>
+          <div class="rounded-lg border border-outline-subtle bg-surface p-6">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">groups</span>
+            <h3 data-design-text-token="title-lg" class="mt-3 font-title text-title-lg text-primary">Suivi inclus</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">3 jours de formation + 2 semaines de suivi collectif (ou 4 semaines avec l&#39;accompagnement renforcé).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SECTION TARIFAIRE — PRIORITÉ ABSOLUE -->
+    <section id="tarifs" class="border-b border-outline-subtle bg-surface py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+
+        <!-- En-tête + Bannière Offre spéciale 10 premiers -->
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-accent">
+              Formules &amp; tarifs officiels (FCFA)
+            </span>
+            <h2 data-design-text-token="headline-lg" class="mt-2 font-headline text-headline-lg-mobile sm:text-headline-lg text-primary text-balance">
+              Choisis la formule adaptée à ton objectif
+            </h2>
+            <p data-design-text-token="body-md" class="mt-2 text-body-md text-on-surface-muted">
+              Compare les niveaux d&#39;accompagnement et profite des tarifs de lancement.
+            </p>
+          </div>
+
+          <div class="rounded-lg border border-accent bg-accent-soft px-5 py-3.5 text-on-accent-soft">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg font-extrabold text-primary">
+              OFFRE SPÉCIALE : LES 10 PREMIERS INSCRITS
+            </p>
+            <p data-design-text-token="body-sm" class="mt-0.5 text-body-sm text-on-surface-muted">
+              Promotion réservée aux dix premiers participants ayant effectivement payé.
+            </p>
+          </div>
+        </div>
+
+        <!-- Les 4 formules principales -->
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4 items-stretch">
+
+          <!-- FORMULE 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex h-full flex-col rounded-xl border border-outline-subtle bg-surface p-6 shadow-sm">
+            <header>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Formule 1</span>
+              <h3 data-design-text-token="title-lg" class="mt-1 font-title text-title-lg text-primary">Visioconférence collective</h3>
+              <div class="mt-4 flex items-baseline gap-2.5 tabular-nums">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-accent">25 000 FCFA</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted line-through">35 000 FCFA</span>
+              </div>
+            </header>
+            <hr class="my-5 border-outline-subtle">
+            <ul class="flex-1 space-y-3 text-body-sm text-on-surface-muted">
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Formation collective en visioconférence</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Trois jours de formation</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Accès aux dix modules</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Travaux pratiques</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Communauté des participants</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Suivi collectif de deux semaines</span>
+              </li>
+            </ul>
+            <footer class="mt-6">
+              <button type="button" onclick="openPaymentModal(&#39;Formule 1 — Visioconférence collective&#39;, &#39;25 000 FCFA&#39;)" class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 font-label text-label-lg text-on-accent transition-colors duration-state-change hover:bg-accent-hover">
+                <span data-design-text-token="label-lg">Choisir la Formule 1</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- FORMULE 2 — RECOMMANDÉE -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex h-full flex-col rounded-xl border-2 border-accent bg-primary-deep p-6 text-on-primary-deep shadow-lg">
+            <header>
+              <div class="flex flex-col items-start gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-sky">Formule 2</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center whitespace-nowrap rounded-full bg-accent px-3 py-1 font-label text-label-sm text-on-accent">
+                  <span data-design-text-token="label-sm">FORMULE RECOMMANDÉE</span>
+                </span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="mt-2 font-title text-title-lg text-on-primary-deep">Visio + accompagnement renforcé</h3>
+              <div class="mt-4 flex items-baseline gap-2.5 tabular-nums">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-sky">50 000 FCFA</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-primary-container line-through">65 000 FCFA</span>
+              </div>
+            </header>
+            <hr class="my-5 border-primary">
+            <ul class="flex-1 space-y-3 text-body-sm text-primary-container">
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-sky shrink-0" aria-hidden="true">check_circle</span>
+                <span>Tous les avantages de la formule 1</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-sky shrink-0" aria-hidden="true">check_circle</span>
+                <span>Deux semaines supplémentaires d&#39;accompagnement sur le SaaS personnel</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-sky shrink-0" aria-hidden="true">check_circle</span>
+                <span>Assistance technique</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-sky shrink-0" aria-hidden="true">check_circle</span>
+                <span>Conseils d&#39;amélioration</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-sky shrink-0" aria-hidden="true">check_circle</span>
+                <span>Accompagnement au déploiement</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-sky shrink-0" aria-hidden="true">check_circle</span>
+                <span>Conseils pour la commercialisation</span>
+              </li>
+            </ul>
+            <footer class="mt-6">
+              <button type="button" onclick="openPaymentModal(&#39;Formule 2 — Visio + accompagnement renforcé&#39;, &#39;50 000 FCFA&#39;)" class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 font-label text-label-lg text-on-accent shadow-sm transition-colors duration-state-change hover:bg-accent-hover">
+                <span data-design-text-token="label-lg">Choisir la Formule 2</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- FORMULE 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex h-full flex-col rounded-xl border border-outline-subtle bg-surface p-6 shadow-sm">
+            <header>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Formule 3</span>
+              <h3 data-design-text-token="title-lg" class="mt-1 font-title text-title-lg text-primary">Présentiel collectif</h3>
+              <div class="mt-4 flex items-baseline gap-2.5 tabular-nums">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-accent">60 000 FCFA</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted line-through">75 000 FCFA</span>
+              </div>
+            </header>
+            <hr class="my-5 border-outline-subtle">
+            <ul class="flex-1 space-y-3 text-body-sm text-on-surface-muted">
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Trois jours de formation en présentiel</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Formation collective</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Travaux pratiques</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Accompagnement pendant les séances</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Communauté des participants</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Suivi collectif de deux semaines</span>
+              </li>
+            </ul>
+            <footer class="mt-6">
+              <button type="button" onclick="openPaymentModal(&#39;Formule 3 — Présentiel collectif&#39;, &#39;60 000 FCFA&#39;)" class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 font-label text-label-lg text-on-accent transition-colors duration-state-change hover:bg-accent-hover">
+                <span data-design-text-token="label-lg">Choisir la Formule 3</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- FORMULE 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex h-full flex-col rounded-xl border border-primary bg-surface-alt p-6 shadow-sm">
+            <header>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-primary">Formule 4</span>
+              <h3 data-design-text-token="title-lg" class="mt-1 font-title text-title-lg text-primary">Présentiel individuel Premium</h3>
+              <div class="mt-4 flex items-baseline gap-2.5 tabular-nums">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-accent">120 000 FCFA</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted line-through">150 000 FCFA</span>
+              </div>
+            </header>
+            <hr class="my-5 border-outline-subtle">
+            <ul class="flex-1 space-y-3 text-body-sm text-on-surface-muted">
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Formation individuelle en présentiel</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Accompagnement personnalisé</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Durée indicative de deux à trois jours selon le projet et le rythme</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Travail directement sur le SaaS personnel</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Communauté des participants</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">check_circle</span>
+                <span>Suivi collectif de deux semaines</span>
+              </li>
+            </ul>
+            <footer class="mt-6">
+              <button type="button" onclick="openPaymentModal(&#39;Formule 4 — Présentiel individuel Premium&#39;, &#39;120 000 FCFA&#39;)" class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 font-label text-label-lg text-on-accent transition-colors duration-state-change hover:bg-accent-hover">
+                <span data-design-text-token="label-lg">Choisir la Formule 4</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+
+        <!-- 10. OPTIONS ET BONUS (Séparément) -->
+        <div id="options" class="mt-14">
+          <div class="max-w-2xl">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-accent">
+              Options &amp; packs complémentaires
+            </span>
+            <h3 data-design-text-token="headline-md" class="mt-2 font-headline text-headline-md text-primary">
+              Options et bonus complémentaires
+            </h3>
+          </div>
+
+          <div class="mt-6 grid gap-6 md:grid-cols-3 items-stretch">
+            <!-- Option 1 : Accompagnement additionnel -->
+            <article class="flex h-full flex-col rounded-lg border border-outline-subtle bg-surface-alt p-6">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Option</span>
+              <h4 data-design-text-token="title-lg" class="mt-1 font-title text-title-lg text-primary">Accompagnement additionnel</h4>
+              <p data-design-text-token="headline-md" class="mt-3 font-headline text-headline-md text-accent tabular-nums">30 000 FCFA</p>
+              <p data-design-text-token="body-sm" class="mt-2 flex-1 text-body-sm text-on-surface-muted">
+                Deux semaines supplémentaires d&#39;accompagnement après ta session pour continuer à faire avancer, corriger et commercialiser ton projet SaaS.
+              </p>
+              <button type="button" onclick="openPaymentModal(&#39;Option — Accompagnement additionnel (2 semaines)&#39;, &#39;30 000 FCFA&#39;)" class="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-primary bg-surface px-4 py-2 font-label text-label-lg text-primary transition-colors duration-state-change hover:bg-primary hover:text-on-primary">
+                <span data-design-text-token="label-lg">Ajouter cette option</span>
+              </button>
+            </article>
+
+            <!-- Option 2 : Bonus Android natif -->
+            <article class="flex h-full flex-col rounded-lg border border-outline-subtle bg-surface-alt p-6">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Bonus</span>
+              <h4 data-design-text-token="title-lg" class="mt-1 font-title text-title-lg text-primary">Bonus Android natif</h4>
+              <p data-design-text-token="headline-md" class="mt-3 font-headline text-headline-md text-accent tabular-nums">50 000 FCFA</p>
+              <p data-design-text-token="body-sm" class="mt-2 flex-1 text-body-sm text-on-surface-muted">
+                Transformation du SaaS en application Android native avec Capacitor et Android Studio. Ordinateur nécessaire.
+              </p>
+              <button type="button" onclick="openPaymentModal(&#39;Bonus Android natif (Capacitor &amp; Android Studio)&#39;, &#39;50 000 FCFA&#39;)" class="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-primary bg-surface px-4 py-2 font-label text-label-lg text-primary transition-colors duration-state-change hover:bg-primary hover:text-on-primary">
+                <span data-design-text-token="label-lg">Ajouter ce bonus</span>
+              </button>
+            </article>
+
+            <!-- Option 3 : PACK SAAS + ANDROID -->
+            <article class="flex h-full flex-col rounded-lg border-2 border-accent bg-primary p-6 text-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-sky">Pack combiné</span>
+              <h4 data-design-text-token="title-lg" class="mt-1 font-title text-title-lg text-on-primary">PACK SAAS + ANDROID</h4>
+              <div class="mt-3 flex items-baseline gap-2.5 tabular-nums">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-sky">85 000 FCFA</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-primary-container line-through">110 000 FCFA</span>
+              </div>
+              <p data-design-text-token="body-sm" class="mt-2 flex-1 text-body-sm text-primary-container">
+                Combine la création complète du SaaS avec la transformation en application Android native (Capacitor et Android Studio, ordinateur nécessaire).
+              </p>
+              <button type="button" onclick="openPaymentModal(&#39;PACK SAAS + ANDROID&#39;, &#39;85 000 FCFA&#39;)" class="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-accent px-4 py-2 font-label text-label-lg text-on-accent transition-colors duration-state-change hover:bg-accent-hover">
+                <span data-design-text-token="label-lg">Choisir le Pack SaaS + Android</span>
+              </button>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 11. PRÉSENTATION DU FORMATEUR ET DE L'ACADÉMIE -->
+    <section id="academie" class="border-b border-outline-subtle bg-surface-alt py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <figure class="overflow-hidden rounded-xl border border-outline-subtle bg-surface p-3 shadow-sm">
+              <img src="images/image_3.png" alt="Session pratique animée par PROJECT ACHIEVEMENT CONSULTING ACADEMY" class="aspect-[4/3] w-full rounded-lg object-cover">
+              <figcaption class="mt-3 px-2 pb-1 text-center font-label text-label-sm text-on-surface-muted">
+                PROJECT ACHIEVEMENT CONSULTING ACADEMY · Accompagnement pratique
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lg:col-span-7">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-accent">
+              L&#39;académie &amp; le formateur
+            </span>
+            <h2 data-design-text-token="headline-lg" class="mt-2 font-headline text-headline-lg-mobile sm:text-headline-lg text-primary text-balance">
+              PROJECT ACHIEVEMENT CONSULTING ACADEMY
+            </h2>
+            <p data-design-text-token="body-sm" class="mt-1 text-body-sm text-on-surface-muted">
+              Une initiative de Project Achievement Consulting
+            </p>
+
+            <div class="mt-5 space-y-4 text-body-md text-on-surface-muted text-pretty">
+              <p data-design-text-token="body-md">
+                Portée par <strong class="text-primary">Project Achievement Consulting</strong> et son formateur initiateur, <strong class="text-primary">PROJECT ACHIEVEMENT CONSULTING ACADEMY</strong> repose sur une philosophie claire : rendre les outils technologiques et l&#39;intelligence artificielle accessibles à tous, sans barrière technique inutile.
+              </p>
+              <p data-design-text-token="body-md">
+                Notre objectif est de permettre à chaque participant de concrétiser ses projets numériques avec rigueur, pédagogie et accompagnement humain, de la première idée jusqu&#39;à la mise en ligne.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. PROCESSUS D'INSCRIPTION -->
+    <section id="inscription" class="border-b border-outline-subtle bg-surface py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-accent">
+              Parcours d&#39;inscription
+            </span>
+            <h2 data-design-text-token="headline-lg" class="mt-2 font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">
+              Comment s&#39;inscrire et participer ?
+            </h2>
+          </div>
+          <a href="https://wa.me/237686939143" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-accent px-6 py-2.5 font-label text-label-lg text-on-accent transition-colors duration-state-change hover:bg-accent-hover">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">Rejoindre via WhatsApp</span>
+          </a>
+        </div>
+
+        <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <li class="rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <span class="font-mono text-mono-md text-accent tabular-nums">Étape 1</span>
+            <h3 data-design-text-token="title-lg" class="mt-2 font-title text-title-lg text-primary">Découvrir la formation</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Parcours le programme des 10 modules et les différentes formules.</p>
+          </li>
+          <li class="rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <span class="font-mono text-mono-md text-accent tabular-nums">Étape 2</span>
+            <h3 data-design-text-token="title-lg" class="mt-2 font-title text-title-lg text-primary">Rejoindre le groupe WhatsApp d&#39;information</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Écris-nous sur WhatsApp pour recevoir les informations et les prochaines dates.</p>
+          </li>
+          <li class="rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <span class="font-mono text-mono-md text-accent tabular-nums">Étape 3</span>
+            <h3 data-design-text-token="title-lg" class="mt-2 font-title text-title-lg text-primary">Découvrir les modalités et choisir sa formule</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Sélectionne la formule (visioconférence, présentiel ou pack) adaptée à tes besoins.</p>
+          </li>
+          <li class="rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <span class="font-mono text-mono-md text-accent tabular-nums">Étape 4</span>
+            <h3 data-design-text-token="title-lg" class="mt-2 font-title text-title-lg text-primary">Effectuer le paiement</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Règle ta participation via le lien de paiement prévu en renseignant le montant exact.</p>
+          </li>
+          <li class="rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <span class="font-mono text-mono-md text-accent tabular-nums">Étape 5</span>
+            <h3 data-design-text-token="title-lg" class="mt-2 font-title text-title-lg text-primary">Transmettre sa preuve de paiement</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Envoie la confirmation de paiement sur notre contact WhatsApp officiel.</p>
+          </li>
+          <li class="rounded-lg border border-outline-subtle bg-surface-alt p-6">
+            <span class="font-mono text-mono-md text-accent tabular-nums">Étape 6</span>
+            <h3 data-design-text-token="title-lg" class="mt-2 font-title text-title-lg text-primary">Accéder à l&#39;espace privé</h3>
+            <p data-design-text-token="body-sm" class="mt-1.5 text-body-sm text-on-surface-muted">Après vérification, tu accèdes à l&#39;espace privé des participants pour démarrer.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 13. FAQ ET CONDITIONS -->
+    <section id="faq" class="border-b border-outline-subtle bg-surface-alt py-16 sm:py-20">
+      <div class="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-accent">
+            Questions fréquentes &amp; conditions
+          </span>
+          <h2 data-design-text-token="headline-lg" class="mt-2 font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">
+            Toutes les réponses avant de te lancer
+          </h2>
+        </div>
+
+        <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="mt-10 divide-y divide-outline-subtle rounded-lg border border-outline-subtle bg-surface">
+          <details class="group">
+            <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-title text-label-lg text-primary hover:bg-surface-alt [&amp;::-webkit-details-marker]:hidden">
+              <span data-design-text-token="label-lg">Faut-il savoir programmer pour suivre cette formation ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-6 pb-5">
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Non. Aucun prérequis en programmation n&#39;est nécessaire. La formation est conçue pour les personnes qui souhaitent apprendre à créer leur propre SaaS avec l&#39;aide de l&#39;intelligence artificielle, même sans savoir coder.</p>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-title text-label-lg text-primary hover:bg-surface-alt [&amp;::-webkit-details-marker]:hidden">
+              <span data-design-text-token="label-lg">Faut-il obligatoirement avoir un ordinateur ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-6 pb-5">
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Non. Tu peux suivre toute la formation principale avec ton téléphone Android. Un ordinateur sera toutefois nécessaire pour le bonus consacré à la transformation de ton SaaS en application native Android.</p>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-title text-label-lg text-primary hover:bg-surface-alt [&amp;::-webkit-details-marker]:hidden">
+              <span data-design-text-token="label-lg">Faut-il payer des abonnements pour utiliser les outils ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-6 pb-5">
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Nous privilégierons les outils gratuits et leurs versions gratuites lorsque cela est possible. Toutefois, certains outils peuvent avoir des limites d&#39;utilisation ou proposer des fonctionnalités payantes. Nous verrons comment travailler intelligemment avec les ressources disponibles.</p>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-title text-label-lg text-primary hover:bg-surface-alt [&amp;::-webkit-details-marker]:hidden">
+              <span data-design-text-token="label-lg">Combien de temps dure la formation ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-6 pb-5">
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Les formules collectives comprennent 3 jours de formation et 2 semaines de suivi collectif. La formule avec accompagnement renforcé inclut 2 semaines supplémentaires.</p>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-title text-label-lg text-primary hover:bg-surface-alt [&amp;::-webkit-details-marker]:hidden">
+              <span data-design-text-token="label-lg">Est-ce que je vais créer mon propre SaaS ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-6 pb-5">
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Oui. L&#39;objectif est de travailler sur ton propre projet, depuis la recherche de l&#39;idée jusqu&#39;au développement et à la mise en ligne de ton SaaS.</p>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-title text-label-lg text-primary hover:bg-surface-alt [&amp;::-webkit-details-marker]:hidden">
+              <span data-design-text-token="label-lg">Est-ce que je pourrai commercialiser mon SaaS après la formation ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-6 pb-5">
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Oui. Nous aborderons notamment la définition des offres, les abonnements, les systèmes de paiement et les stratégies pour trouver tes premiers clients.</p>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-title text-label-lg text-primary hover:bg-surface-alt [&amp;::-webkit-details-marker]:hidden">
+              <span data-design-text-token="label-lg">La formation se déroule-t-elle en ligne ou en présentiel ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-6 pb-5">
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Les deux possibilités sont proposées. Tu peux choisir une formule en visioconférence ou une formule en présentiel selon tes besoins et les disponibilités.</p>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-title text-label-lg text-primary hover:bg-surface-alt [&amp;::-webkit-details-marker]:hidden">
+              <span data-design-text-token="label-lg">Comment obtenir le bonus de création d&#39;une application Android ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-6 pb-5">
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Ce bonus est proposé en option (50 000 FCFA) ou via le Pack SaaS + Android (85 000 FCFA en promo). Un ordinateur est nécessaire pour cette partie.</p>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-title text-label-lg text-primary hover:bg-surface-alt [&amp;::-webkit-details-marker]:hidden">
+              <span data-design-text-token="label-lg">Puis-je demander un remboursement après avoir payé la formation ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-6 pb-5">
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">
+                Une demande de remboursement peut être effectuée dans les sept jours calendaires suivant le paiement. Les éventuels frais de transfert sont déduits. Après ce délai, aucune demande de remboursement n&#39;est acceptée.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. APPEL À L'ACTION FINAL -->
+    <section class="bg-primary py-16 text-on-primary sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+          <div class="max-w-2xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-primary text-balance">
+              Ton idée mérite de devenir un véritable produit numérique !
+            </h2>
+            <p data-design-text-token="body-lg" class="mt-3 text-body-lg text-primary-container text-pretty">
+              Tu n&#39;as pas besoin d&#39;être développeur ou de posséder un ordinateur pour commencer. Choisis ta formule ou rejoins notre contact WhatsApp pour démarrer.
+            </p>
+          </div>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <a href="#tarifs" class="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-accent px-7 py-3 font-label text-label-lg text-on-accent shadow-sm transition-colors duration-state-change hover:bg-accent-hover">
+              <span data-design-text-token="label-lg">DÉCOUVRIR LES FORMULES</span>
+            </a>
+            <a href="https://wa.me/237686939143" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-sky bg-primary-deep px-4 py-3 font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-primary sm:px-7">
+              <span data-design-text-token="label-lg">REJOINDRE LE GROUPE WHATSAPP</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (avec padding bas sur mobile pour la barre sticky) -->
+  <footer class="border-t border-primary bg-primary-deep pb-24 pt-12 text-on-primary-deep md:pb-12">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary-deep">PROJECT ACHIEVEMENT CONSULTING ACADEMY</p>
+          <p data-design-text-token="body-sm" class="mt-1 text-body-sm text-primary-container">Une initiative de Project Achievement Consulting.</p>
+        </div>
+        <div class="flex flex-wrap gap-6 text-body-sm text-primary-container">
+          <a href="#programme" class="hover:text-on-primary-deep">Programme</a>
+          <a href="#tarifs" class="hover:text-on-primary-deep">Tarifs</a>
+          <a href="#faq" class="hover:text-on-primary-deep">FAQ</a>
+          <a href="https://wa.me/237686939143" target="_blank" rel="noopener noreferrer" class="text-sky hover:text-on-primary-deep">WhatsApp : +237 686 939 143</a>
+        </div>
+      </div>
+      <div class="mt-8 border-t border-primary pt-6 text-body-sm text-primary-container">
+        <p>© 2027 PROJECT ACHIEVEMENT CONSULTING ACADEMY. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BARRE FIXE MOBILE (ne masque pas le contenu grâce au padding bas du footer) -->
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-outline-subtle bg-surface p-3 shadow-lg md:hidden">
+    <div class="flex items-center gap-2.5">
+      <a href="#tarifs" class="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-accent px-4 py-2 font-label text-label-lg text-on-accent">
+        <span data-design-text-token="label-lg">Découvrir les formules</span>
+      </a>
+      <a href="https://wa.me/237686939143" target="_blank" rel="noopener noreferrer" aria-label="Contacter sur WhatsApp" class="inline-flex min-h-12 items-center justify-center rounded-full border border-primary bg-surface px-4 py-2 font-label text-label-lg text-primary">
+        <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">chat</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MODALE D'INSCRIPTION / PAIEMENT -->
+  <div id="payment-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center bg-primary-deep/80 p-4">
+    <div class="w-full max-w-lg rounded-xl border border-outline-subtle bg-surface p-6 text-on-surface shadow-xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-accent">Finaliser ton inscription</span>
+          <h3 id="modal-title" data-design-text-token="headline-md" class="mt-1 font-headline text-headline-md text-primary">Formule sélectionnée</h3>
+        </div>
+        <button type="button" onclick="closePaymentModal()" aria-label="Fermer la fenêtre" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-subtle bg-surface text-primary hover:bg-surface-alt">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="mt-4 rounded-lg border border-outline-subtle bg-surface-alt p-4">
+        <p id="modal-formula-name" class="font-title text-title-lg text-primary"></p>
+        <p id="modal-formula-price" class="mt-1 font-headline text-headline-md text-accent tabular-nums"></p>
+      </div>
+
+      <p data-design-text-token="body-sm" class="mt-4 text-body-sm text-on-surface-muted">
+        Pour finaliser ton inscription, effectue ton règlement via le lien de paiement prévu en renseignant le montant exact, puis transmets ta preuve de paiement sur notre contact WhatsApp officiel.
+      </p>
+
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href="https://htntzruh.mychariow.shop/prd_944ef6xo" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 font-label text-label-lg text-on-accent hover:bg-accent-hover">
+          <span data-design-text-token="label-lg">Aller au paiement</span>
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_new</span>
+        </a>
+        <a href="https://wa.me/237686939143" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border border-primary bg-surface px-5 py-2.5 font-label text-label-lg text-primary hover:bg-surface-alt">
+          <span data-design-text-token="label-lg">Envoyer preuve WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Filtrage interactif des 10 modules par phase
+    const phaseTabs = document.querySelectorAll('.phase-tab');
+    const moduleCards = document.querySelectorAll('.module-card');
+
+    phaseTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selectedPhase = tab.getAttribute('data-phase');
+
+        phaseTabs.forEach((t) => {
+          t.classList.remove('bg-primary', 'text-on-primary');
+          t.classList.add('text-on-surface-muted');
+        });
+        tab.classList.add('bg-primary', 'text-on-primary');
+        tab.classList.remove('text-on-surface-muted');
+
+        moduleCards.forEach((card) => {
+          const cardPhase = card.getAttribute('data-module-phase');
+          if (selectedPhase === 'all' || cardPhase === selectedPhase) {
+            card.removeAttribute('hidden');
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+      });
+    });
+
+    // Modale de paiement / inscription
+    const modal = document.getElementById('payment-modal');
+    const modalName = document.getElementById('modal-formula-name');
+    const modalPrice = document.getElementById('modal-formula-price');
+
+    function openPaymentModal(name, price) {
+      modalName.textContent = name;
+      modalPrice.textContent = price;
+      modal.removeAttribute('hidden');
+    }
+
+    function closePaymentModal() {
+      modal.setAttribute('hidden', '');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closePaymentModal();
+    });
+  </script>
+
+
+
+</body></html>

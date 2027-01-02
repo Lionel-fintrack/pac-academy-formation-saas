@@ -54,20 +54,20 @@ export function ProgrammeSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* En-tête centré avec filets dorés élégants inspirés de l'image 2 */}
         <div className="text-center">
-          <p className="font-display text-xs font-semibold tracking-[0.06em] text-[#a8863d]">
-            Programme complet · 10 modules pratiques
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2563EB]">
+            Programme structuré · 10 modules pratiques
           </p>
           <div className="mt-3 flex items-center justify-center gap-4">
             <span
               aria-hidden="true"
-              className="hidden h-px w-16 bg-[#C6A45C]/60 sm:block lg:w-28"
+              className="hidden h-px w-16 bg-[#2563EB]/60 sm:block lg:w-28"
             />
             <h2 className="font-display text-[clamp(1.75rem,3vw,2.4rem)] font-extrabold leading-tight tracking-tight text-[#0B1F4B]">
               Programme de la formation : 10 modules pratiques
             </h2>
             <span
               aria-hidden="true"
-              className="hidden h-px w-16 bg-[#C6A45C]/60 sm:block lg:w-28"
+              className="hidden h-px w-16 bg-[#2563EB]/60 sm:block lg:w-28"
             />
           </div>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#5c6880] sm:text-base">
@@ -149,20 +149,20 @@ export function ProgrammeSection() {
                     type="button"
                     onClick={() => setSelectedNumber(mod.number)}
                     aria-pressed={isSelected}
-                    className={`group relative flex flex-col items-center rounded-2xl border p-4 text-center transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5 ${
+                    className={`group relative flex flex-col items-center rounded-xl border p-4 text-center transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5 ${
                       isSelected
-                        ? 'border-[#C6A45C] bg-[#fbf8f1] shadow-md shadow-[#C6A45C]/15 ring-1 ring-[#C6A45C]/50'
-                        : 'border-[#dfe4ec] bg-white hover:border-[#C6A45C]/65 hover:bg-[#f8fafc]'
+                        ? 'border-[#2563EB] bg-[#EEF4FF] shadow-md shadow-[#2563EB]/12 ring-2 ring-[#2563EB]/20'
+                        : 'border-[#e2e8f0] bg-white hover:-translate-y-0.5 hover:border-[#2563EB]/55 hover:bg-[#f4f7fb]'
                     }`}
                   >
                     <span
-                      className={`absolute left-3 top-3 inline-flex h-7 w-7 items-center justify-center rounded-full font-display text-xs font-extrabold tabular-figures shadow-sm ${
+                      className={`absolute left-3 top-3 inline-flex h-7 w-7 items-center justify-center rounded-full font-mono text-xs font-semibold tabular-figures shadow-sm ${
                         isSelected
-                          ? 'bg-[#0B1F4B] text-[#C6A45C]'
-                          : 'bg-[#C6A45C] text-[#0B1F4B]'
+                          ? 'bg-[#0B1F4B] text-[#38BDF8]'
+                          : 'bg-[#2563EB] text-white'
                       }`}
                     >
-                      {mod.number}
+                      {String(mod.number).padStart(2, '0')}
                     </span>
 
                     <div className="mt-4">
@@ -187,7 +187,7 @@ export function ProgrammeSection() {
             {/* Panneau de détail complet du module sélectionné */}
             <article
               aria-live="polite"
-              className="mt-6 rounded-2xl border border-[#C6A45C]/50 bg-[#f8fafc] p-6 shadow-sm sm:p-8"
+              className="mt-6 rounded-2xl border border-[#2563EB]/50 bg-[#f8fafc] p-6 shadow-sm sm:p-8"
             >
               <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-8">
                 <div className="flex shrink-0 items-center gap-4 lg:w-72 lg:flex-col lg:items-start">
@@ -197,7 +197,7 @@ export function ProgrammeSection() {
                     tone="navy"
                   />
                   <div>
-                    <p className="font-display text-xs font-bold uppercase tracking-[0.06em] text-[#a8863d] tabular-figures">
+                    <p className="font-display text-xs font-bold uppercase tracking-[0.06em] text-[#2563EB] tabular-figures">
                       Module {selectedModule.number} · {selectedModule.phaseLabel}
                     </p>
                     <h3 className="mt-1 font-display text-xl font-extrabold leading-snug text-[#0B1F4B]">
@@ -212,7 +212,7 @@ export function ProgrammeSection() {
                       <li key={point} className="flex items-start gap-2.5">
                         <span
                           aria-hidden="true"
-                          className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#C6A45C]"
+                          className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#2563EB]"
                         />
                         <span>{point}</span>
                       </li>
@@ -233,7 +233,7 @@ export function ProgrammeSection() {
             {visibleModules.map((mod) => (
               <article
                 key={mod.number}
-                className="flex flex-col rounded-2xl border border-[#dfe4ec] bg-[#f8fafc] p-6 transition-colors duration-150 hover:border-[#C6A45C]/70 hover:bg-white sm:p-7"
+                className="flex flex-col rounded-2xl border border-[#dfe4ec] bg-[#f8fafc] p-6 transition-colors duration-150 hover:border-[#2563EB]/70 hover:bg-white sm:p-7"
               >
                 <div className="flex items-center justify-between gap-4 border-b border-[#e5eaf2] pb-4">
                   <div className="flex items-center gap-3">
@@ -242,8 +242,8 @@ export function ProgrammeSection() {
                       size="sm"
                       tone="navy"
                     />
-                    <span className="font-display text-sm font-bold text-[#a8863d] tabular-figures">
-                      Module {mod.number}
+                    <span className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#2563EB] tabular-figures">
+                      Module {String(mod.number).padStart(2, '0')}
                     </span>
                   </div>
                   <span className="text-xs font-medium text-[#5c6880]">
@@ -260,7 +260,7 @@ export function ProgrammeSection() {
                     <li key={point} className="flex items-start gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C6A45C]"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]"
                       />
                       <span>{point}</span>
                     </li>
@@ -292,7 +292,7 @@ export function ProgrammeSection() {
           </div>
           <a
             href="#tarifs"
-            className="mt-6 inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C6A45C] px-6 py-2.5 text-sm font-bold text-[#0B1F4B] transition-colors hover:bg-[#d8ba78] lg:mt-0"
+            className="mt-6 inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#2563EB] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#1D4ED8] lg:mt-0"
           >
             <span>Voir les formules</span>
             <ArrowRight className="h-4 w-4 shrink-0" />

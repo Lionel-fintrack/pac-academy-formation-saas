@@ -87,7 +87,7 @@ export function Header({ onOpenRegistration, onOpenAdmin }: HeaderProps) {
       }`}
     >
       {showAnnouncement && (
-        <div className="bg-[#0B1F4B] px-4 py-2 text-center text-xs font-semibold text-[#f4deaa] sm:text-[13px]">
+        <div className="bg-[#0B1F4B] px-4 py-2 text-center text-xs font-semibold text-[#38BDF8] sm:text-[13px]">
           <p className="mx-auto max-w-5xl">{settings.announcementText.trim()}</p>
         </div>
       )}
@@ -131,8 +131,8 @@ export function Header({ onOpenRegistration, onOpenAdmin }: HeaderProps) {
                 aria-current={isActive ? 'location' : undefined}
                 className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-1 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 ${
                   isActive
-                    ? 'border-[#C6A45C] text-[#0B1F4B]'
-                    : 'border-transparent text-[#3b4760] hover:border-[#C6A45C]/60 hover:text-[#0B1F4B]'
+                    ? 'border-[#2563EB] text-[#0B1F4B]'
+                    : 'border-transparent text-[#3b4760] hover:border-[#2563EB]/60 hover:text-[#0B1F4B]'
                 }`}
               >
                 {isHome && (
@@ -154,7 +154,7 @@ export function Header({ onOpenRegistration, onOpenAdmin }: HeaderProps) {
           <button
             type="button"
             onClick={onOpenRegistration}
-            className="hidden shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C6A45C] px-5 py-2.5 text-xs font-extrabold text-[#0B1F4B] shadow-sm shadow-[#C6A45C]/30 transition-colors duration-150 hover:bg-[#d8ba78] focus-visible:outline-2 focus-visible:outline-offset-2 sm:inline-flex sm:text-sm"
+            className="hidden shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#2563EB] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm shadow-[#2563EB]/30 transition-colors duration-150 hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 sm:inline-flex sm:text-sm"
           >
             <Icon3D name="whatsapp" size="xs" tone="light" />
             <span>Rejoindre WhatsApp</span>
@@ -182,9 +182,9 @@ export function Header({ onOpenRegistration, onOpenAdmin }: HeaderProps) {
                   setMenuOpen(false);
                   onOpenAdmin();
                 }}
-                className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3.5 py-2 text-left text-sm font-bold text-[#0B1F4B] transition-colors hover:bg-[#fbf8f1]"
+                className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3.5 py-2 text-left text-sm font-bold text-[#0B1F4B] transition-colors hover:bg-[#EEF4FF]"
               >
-                <ShieldCheck className="h-4 w-4 text-[#a8863d]" />
+                <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
                 <span>Admin</span>
               </button>
             </div>
@@ -216,12 +216,12 @@ export function Header({ onOpenRegistration, onOpenAdmin }: HeaderProps) {
                       : 'font-medium text-[#3b4760] hover:text-[#0B1F4B]'
                   }`}
                 >
-                  {isHome && <Home aria-hidden="true" className="h-4 w-4 text-[#a8863d]" />}
+                  {isHome && <Home aria-hidden="true" className="h-4 w-4 text-[#2563EB]" />}
                   <span>{link.label}</span>
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="ml-auto h-1.5 w-1.5 rounded-full bg-[#C6A45C]"
+                      className="ml-auto h-1.5 w-1.5 rounded-full bg-[#2563EB]"
                     />
                   )}
                 </a>
@@ -233,9 +233,9 @@ export function Header({ onOpenRegistration, onOpenAdmin }: HeaderProps) {
                 setMenuOpen(false);
                 onOpenAdmin();
               }}
-              className="flex min-h-[46px] items-center gap-2.5 border-b border-[#edf0f5] text-left text-base font-semibold text-[#0B1F4B] transition-colors hover:text-[#a8863d]"
+              className="flex min-h-[46px] items-center gap-2.5 border-b border-[#edf0f5] text-left text-base font-semibold text-[#0B1F4B] transition-colors hover:text-[#2563EB]"
             >
-              <ShieldCheck aria-hidden="true" className="h-4 w-4 text-[#a8863d]" />
+              <ShieldCheck aria-hidden="true" className="h-4 w-4 text-[#2563EB]" />
               <span>Admin</span>
             </button>
             <button
@@ -244,7 +244,7 @@ export function Header({ onOpenRegistration, onOpenAdmin }: HeaderProps) {
                 setMenuOpen(false);
                 onOpenRegistration();
               }}
-              className="mt-4 flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#C6A45C] px-5 py-3 text-sm font-bold text-[#0B1F4B] transition-colors hover:bg-[#d8ba78]"
+              className="mt-4 flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#2563EB] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1D4ED8]"
             >
               <Icon3D name="whatsapp" size="xs" tone="light" />
               <span>JE REJOINS LE GROUPE WHATSAPP</span>
